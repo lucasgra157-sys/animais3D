@@ -1,0 +1,6 @@
+{
+  "name": "Wobble Cats Kids Studio",
+  "description": "Estúdio infantil para gerar vídeos animados de gatinhos de papel em MP4 1920x1080 com cenários temáticos, SEO automático e criador de thumbnails para YouTube Kids.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
