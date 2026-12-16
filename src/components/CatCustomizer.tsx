@@ -23,10 +23,15 @@ interface CatCustomizerProps {
 
 const ACCESSORY_OPTIONS: Array<{ id: CatAccessory; label: string }> = [
   { id: 'none', label: 'Sem acessório' },
-  { id: 'bow', label: 'Lacinho' },
+  { id: 'partyHat', label: 'Chapéu de festa' },
+  { id: 'glasses', label: 'Óculos de sol' },
+  { id: 'bow', label: 'Laço gigante' },
+  { id: 'bowtie', label: 'Gravata borboleta' },
   { id: 'crown', label: 'Coroa' },
-  { id: 'partyHat', label: 'Chapéu Festa' },
-  { id: 'glasses', label: 'Óculos' },
+  { id: 'scarf', label: 'Cachecol de inverno' },
+  { id: 'santaHat', label: 'Gorro de Natal' },
+  { id: 'beeAntennae', label: 'Anteninhas de abelha' },
+  { id: 'wings', label: 'Asinhas' },
   { id: 'starClip', label: 'Estrelinha' },
 ];
 
@@ -42,7 +47,7 @@ export function CatCustomizer({ cat, index, onChange, onClose }: CatCustomizerPr
 
   const handleReroll = () => {
     const fresh = createRandomCat(index, new Set(), species);
-    onChange({ ...fresh, id: cat.id });
+    onChange({ ...fresh, id: cat.id, isGolden: cat.isGolden, isBaby: cat.isBaby });
   };
 
   const handleSpeciesChange = (nextSpecies: AnimalSpecies) => {
@@ -79,7 +84,7 @@ export function CatCustomizer({ cat, index, onChange, onClose }: CatCustomizerPr
               {speciesLabel} #{index + 1} · {cat.name}
             </h3>
             <p className="text-xs text-[#736476]">
-              Troque o animal, cores, acessório ou a animação individual
+              Troque o animal, cores, acessório, edição dourada ou versão bebê
             </p>
           </div>
         </div>
@@ -104,10 +109,38 @@ export function CatCustomizer({ cat, index, onChange, onClose }: CatCustomizerPr
         </div>
       </div>
 
-      {/* Species / Breed Switcher */}
-      <div className="pt-4 pb-1 flex flex-col gap-2">
-        <span className="text-xs font-bold text-[#5e4f61]">Animal / Raça</span>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+      {/* Special Collectible Toggles */}
+      <div className="pt-3 pb-1 flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={() => onChange({ ...cat, isGolden: !cat.isGolden })}
+          className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer whitespace-nowrap ${
+            cat.isGolden
+              ? 'bg-[#f59e0b] border-[#d97706] text-white'
+              : 'bg-white border-[#dfd6cf] text-[#5e4f61] hover:bg-[#fffbeb]'
+          }`}
+        >
+          ★ Dourado Especial {cat.isGolden ? '(Ativo)' : ''}
+        </button>
+        <button
+          type="button"
+          onClick={() => onChange({ ...cat, isBaby: !cat.isBaby })}
+          className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer whitespace-nowrap ${
+            cat.isBaby
+              ? 'bg-[#ec4899] border-[#db2777] text-white'
+              : 'bg-white border-[#dfd6cf] text-[#5e4f61] hover:bg-[#fff1f5]'
+          }`}
+        >
+          Versão Bebê (menorzinho) {cat.isBaby ? '(Ativo)' : ''}
+        </button>
+      </div>
+
+      {/* Species / Breed Switcher (Brasileiros primeiro) */}
+      <div className="pt-3 pb-1 flex flex-col gap-2">
+        <span className="text-xs font-bold text-[#5e4f61]">
+          Animal / Raça (Fauna Brasileira primeiro)
+        </span>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 max-h-[180px] overflow-y-auto pr-1">
           {SPECIES_OPTIONS.map((sp) => (
             <button
               key={sp.id}
@@ -237,14 +270,14 @@ export function CatCustomizer({ cat, index, onChange, onClose }: CatCustomizerPr
         </div>
 
         <div className="flex flex-col gap-2">
-          <div className="text-xs font-bold text-[#5e4f61]">Acessório infantil</div>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="text-xs font-bold text-[#5e4f61]">Acessórios (Colecionáveis)</div>
+          <div className="grid grid-cols-2 gap-1.5 max-h-[210px] overflow-y-auto pr-1">
             {ACCESSORY_OPTIONS.map((acc) => (
               <button
                 key={acc.id}
                 type="button"
                 onClick={() => onChange({ ...cat, accessory: acc.id })}
-                className={`px-3 py-2 rounded-lg text-xs font-bold border transition cursor-pointer whitespace-nowrap truncate ${
+                className={`px-2.5 py-2 rounded-lg text-xs font-bold border transition cursor-pointer whitespace-nowrap truncate ${
                   cat.accessory === acc.id
                     ? 'bg-[#2f2530] border-[#2f2530] text-white'
                     : 'bg-white border-[#dfd6cf] text-[#4a3e4d] hover:bg-[#faf6f3]'

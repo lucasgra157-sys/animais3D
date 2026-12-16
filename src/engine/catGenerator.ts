@@ -10,7 +10,76 @@ import {
   WobbleCatConfig,
 } from '../types/studio';
 
+export const NEW_24_SPECIES: AnimalSpecies[] = [
+  'capybara',
+  'jaguar',
+  'toucan',
+  'blueMacaw',
+  'alligator',
+  'coati',
+  'anteater',
+  'sloth',
+  'goldenLionTamarin',
+  'parrot',
+  'pinkDolphin',
+  'armadillo',
+  'elephant',
+  'penguin',
+  'polarBear',
+  'zebra',
+  'monkey',
+  'bunny',
+  'piggy',
+  'cow',
+  'sheep',
+  'fox',
+  'owl',
+  'turtle',
+];
+
+export const BRAZILIAN_SPECIES: AnimalSpecies[] = [
+  'capybara',
+  'jaguar',
+  'toucan',
+  'blueMacaw',
+  'alligator',
+  'coati',
+  'anteater',
+  'sloth',
+  'goldenLionTamarin',
+  'parrot',
+  'pinkDolphin',
+  'armadillo',
+  'manedWolf',
+];
+
+// Brasileiros primeiro na lista de destaque para facilitar seleção
 export const SPECIES_OPTIONS: Array<{ id: AnimalSpecies; label: string }> = [
+  { id: 'capybara', label: 'Capivara' },
+  { id: 'jaguar', label: 'Onça-pintada' },
+  { id: 'toucan', label: 'Tucano' },
+  { id: 'blueMacaw', label: 'Arara-azul' },
+  { id: 'alligator', label: 'Jacaré' },
+  { id: 'coati', label: 'Quati' },
+  { id: 'anteater', label: 'Tamanduá' },
+  { id: 'sloth', label: 'Bicho-preguiça' },
+  { id: 'goldenLionTamarin', label: 'Mico-leão' },
+  { id: 'parrot', label: 'Papagaio' },
+  { id: 'pinkDolphin', label: 'Boto-cor-de-rosa' },
+  { id: 'armadillo', label: 'Tatu' },
+  { id: 'manedWolf', label: 'Lobo-Guará' },
+  { id: 'elephant', label: 'Elefante' },
+  { id: 'penguin', label: 'Pinguim' },
+  { id: 'polarBear', label: 'Urso polar' },
+  { id: 'zebra', label: 'Zebra' },
+  { id: 'monkey', label: 'Macaco' },
+  { id: 'bunny', label: 'Coelho' },
+  { id: 'piggy', label: 'Porquinho' },
+  { id: 'cow', label: 'Vaquinha' },
+  { id: 'sheep', label: 'Ovelha' },
+  { id: 'fox', label: 'Raposa' },
+  { id: 'owl', label: 'Coruja' },
+  { id: 'turtle', label: 'Tartaruga' },
   { id: 'cat', label: 'Gatinho' },
   { id: 'corgi', label: 'Corgi' },
   { id: 'pug', label: 'Pug' },
@@ -26,7 +95,6 @@ export const SPECIES_OPTIONS: Array<{ id: AnimalSpecies; label: string }> = [
   { id: 'bee', label: 'Abelha' },
   { id: 'chameleon', label: 'Camaleão' },
   { id: 'giraffe', label: 'Girafa' },
-  { id: 'manedWolf', label: 'Lobo-Guará' },
   { id: 'butterfly', label: 'Borboleta' },
 ];
 
@@ -45,276 +113,83 @@ export const BUTTERFLY_BREEDS: AnimalSpecies[] = ['butterfly'];
 export function isDogSpecies(species?: AnimalSpecies): boolean {
   return Boolean(species && DOG_BREEDS.includes(species));
 }
-
 export function isChickenSpecies(species?: AnimalSpecies): boolean {
   return Boolean(species && CHICKEN_BREEDS.includes(species));
 }
-
 export function isMouseSpecies(species?: AnimalSpecies): boolean {
   return Boolean(species && MOUSE_BREEDS.includes(species));
 }
-
 export function isLionSpecies(species?: AnimalSpecies): boolean {
   return Boolean(species && LION_BREEDS.includes(species));
 }
-
 export function isHippoSpecies(species?: AnimalSpecies): boolean {
   return Boolean(species && HIPPO_BREEDS.includes(species));
 }
-
 export function isPeacockSpecies(species?: AnimalSpecies): boolean {
   return Boolean(species && PEACOCK_BREEDS.includes(species));
 }
-
 export function isBeeSpecies(species?: AnimalSpecies): boolean {
   return Boolean(species && BEE_BREEDS.includes(species));
 }
-
 export function isChameleonSpecies(species?: AnimalSpecies): boolean {
   return Boolean(species && CHAMELEON_BREEDS.includes(species));
 }
-
 export function isGiraffeSpecies(species?: AnimalSpecies): boolean {
   return Boolean(species && GIRAFFE_BREEDS.includes(species));
 }
-
 export function isManedWolfSpecies(species?: AnimalSpecies): boolean {
   return Boolean(species && MANED_WOLF_BREEDS.includes(species));
 }
-
 export function isButterflySpecies(species?: AnimalSpecies): boolean {
   return Boolean(species && BUTTERFLY_BREEDS.includes(species));
 }
+export function isNew24Species(species?: AnimalSpecies): boolean {
+  return Boolean(species && NEW_24_SPECIES.includes(species));
+}
 
-const CAT_NAMES = [
-  'Laranjinha',
-  'Mimi',
-  'Mel',
-  'Sombra',
-  'Nuvem',
-  'Menta',
-  'Pipoca',
-  'Pudim',
-  'Jujuba',
-  'Paçoca',
-  'Algodão',
-  'Amora',
-  'Bolinha',
-  'Floquinho',
-  'Biscoito',
-  'Moranguinho',
-  'Caramelo',
-  'Pitoco',
-  'Estrela',
-  'Chiclete',
-];
-
-const DOG_NAMES = [
-  'Toby',
-  'Rex',
-  'Bidu',
-  'Pipoca',
-  'Paçoca',
-  'Caramelo',
-  'Pingo',
-  'Totó',
-  'Bob',
-  'Cacau',
-  'Thor',
-  'Teddy',
-  'Chico',
-  'Bolinha',
-  'Snoopy',
-  'Fred',
-  'Duque',
-  'Zeca',
-  'Nico',
-  'Biscoito',
-];
-
-const CHICKEN_NAMES = [
-  'Cocoricó',
-  'Zazá',
-  'Carijó',
-  'Pipoca',
-  'Amarelinha',
-  'Piuí',
-  'Giselda',
-  'Clotilde',
-  'Fubá',
-  'Canela',
-  'Maricota',
-  'Milho',
-  'Lolita',
-  'Peninha',
-  'Dourada',
-  'Tica',
-];
-
-const MOUSE_NAMES = [
-  'Queijinho',
-  'Bigode',
-  'Pipoca',
-  'Lili',
-  'Tico',
-  'Zuzu',
-  'Pitoco',
-  'Algodão',
-  'Amendoim',
-  'Fofinho',
-  'Bolinha',
-  'Chico',
-  'Mimi',
-  'Fubá',
-  'Nuvem',
-  'Pingo',
-];
-
-const LION_NAMES = [
-  'Simba',
-  'Leo',
-  'Juba',
-  'Solzinho',
-  'Reizinho',
-  'Dourado',
-  'Trovão',
-  'Zimba',
-  'Nala',
-  'Mel',
-  'Canela',
-  'Valente',
-  'Léo',
-  'Bolinha',
-  'Pipoca',
-  'Rugido',
-];
-
-const HIPPO_NAMES = [
-  'Bento',
-  'Bolota',
-  'Pipoca',
-  'Lulu',
-  'Jujuba',
-  'Amora',
-  'Mimo',
-  'Pudim',
-  'Balú',
-  'Nuvem',
-  'Mel',
-  'Bolinha',
-  'Chico',
-  'Tutu',
-  'Fofinho',
-  'Pingo',
-];
-
-const PEACOCK_NAMES = [
-  'Real',
-  'Safira',
-  'Esmeralda',
-  'Violeta',
-  'Brilhante',
-  'Cristal',
-  'Turquesa',
-  'Aurora',
-  'Celeste',
-  'Estrela',
-  'Diamante',
-  'Pluma',
-  'Íris',
-  'Luzia',
-  'Arco',
-];
-
-const BEE_NAMES = [
-  'Mel',
-  'Zuzu',
-  'Jasmim',
-  'Florzinha',
-  'Pólen',
-  'Néctar',
-  'Margarida',
-  'Zumbinha',
-  'Colmeia',
-  'Girassol',
-  'Tulipa',
-  'Rosa',
-  'Lírio',
-  'Docinho',
-  'Favinha',
-];
-
-const CHAMELEON_NAMES = [
-  'Arco',
-  'Léo',
-  'Folhinha',
-  'Esmeralda',
-  'Turquesa',
-  'Íris',
-  'Menta',
-  'Cromado',
-  'Verdejo',
-  'Kiko',
-  'Zuzu',
-  'Pipoca',
-  'Solzinho',
-  'Bolinha',
-  'Camaleãozinho',
-];
-
-const GIRAFFE_NAMES = [
-  'Gigi',
-  'Pescoçuda',
-  'Mel',
-  'Pintinha',
-  'Sol',
-  'Canela',
-  'Pipoca',
-  'Nuvem',
-  'Amora',
-  'Zaza',
-  'Dourada',
-  'Fofinha',
-  'Caramelo',
-  'Estrela',
-  'Bolinha',
-];
-
-const MANED_WOLF_NAMES = [
-  'Guará',
-  'Cerrado',
-  'Ruivo',
-  'Canela',
-  'Pampa',
-  'Fogo',
-  'Trovão',
-  'Mel',
-  'Valente',
-  'Saci',
-  'Alecrim',
-  'Solzinho',
-  'Pipoca',
-  'Lobo',
-  'Bolinha',
-];
-
-const BUTTERFLY_NAMES = [
-  'Borboletinha',
-  'Bella',
-  'Violeta',
-  'Flor',
-  'Arco',
-  'Lili',
-  'Celeste',
-  'Aurora',
-  'Pétala',
-  'Mel',
-  'Rubi',
-  'Brisa',
-  'Margarida',
-  'Jasmim',
-  'Safira',
-];
+const SPECIES_NAMES: Record<AnimalSpecies, string[]> = {
+  cat: ['Laranjinha', 'Mimi', 'Mel', 'Sombra', 'Nuvem', 'Menta', 'Pipoca', 'Pudim', 'Jujuba', 'Paçoca', 'Algodão', 'Amora', 'Bolinha', 'Floquinho'],
+  corgi: ['Toby', 'Bidu', 'Pipoca', 'Paçoca', 'Teddy', 'Fred', 'Duque', 'Nico', 'Biscoito', 'Pingo', 'Cacau', 'Totó'],
+  pug: ['Paçoca', 'Bolinha', 'Pudim', 'Chico', 'Fubá', 'Pitoco', 'Toby', 'Zeca', 'Bob', 'Thor'],
+  husky: ['Thor', 'Sombra', 'Floco', 'Neve', 'Lobo', 'Rex', 'Trovão', 'Nuvem', 'Duque', 'Fred'],
+  dalmatian: ['Pingo', 'Bolinha', 'Pipoca', 'Manchinha', 'Dominó', 'Zeca', 'Rex', 'Toby', 'Cacau'],
+  beagle: ['Caramelo', 'Mel', 'Canela', 'Paçoca', 'Biscoito', 'Totó', 'Chico', 'Fred', 'Toby'],
+  chicken: ['Cocoricó', 'Zazá', 'Carijó', 'Pipoca', 'Giselda', 'Clotilde', 'Fubá', 'Canela', 'Maricota', 'Peninha', 'Dourada', 'Tica'],
+  chick: ['Piuí', 'Amarelinho', 'Milho', 'Fubá', 'Pipoca', 'Lolita', 'Solzinho', 'Bolinha'],
+  mouse: ['Queijinho', 'Bigode', 'Pipoca', 'Lili', 'Tico', 'Zuzu', 'Pitoco', 'Algodão', 'Amendoim', 'Fofinho', 'Mimi', 'Fubá'],
+  lion: ['Simba', 'Leo', 'Juba', 'Solzinho', 'Reizinho', 'Dourado', 'Trovão', 'Zimba', 'Nala', 'Mel', 'Canela', 'Valente'],
+  hippo: ['Bento', 'Bolota', 'Pipoca', 'Lulu', 'Jujuba', 'Amora', 'Mimo', 'Pudim', 'Balú', 'Nuvem', 'Chico', 'Tutu'],
+  peacock: ['Real', 'Safira', 'Esmeralda', 'Violeta', 'Brilhante', 'Cristal', 'Turquesa', 'Aurora', 'Celeste', 'Estrela', 'Pluma', 'Íris'],
+  bee: ['Mel', 'Zuzu', 'Jasmim', 'Florzinha', 'Pólen', 'Néctar', 'Margarida', 'Zumbinha', 'Colmeia', 'Girassol', 'Tulipa', 'Rosa'],
+  chameleon: ['Arco', 'Léo', 'Folhinha', 'Esmeralda', 'Turquesa', 'Íris', 'Menta', 'Cromado', 'Verdejo', 'Kiko', 'Zuzu', 'Pipoca'],
+  giraffe: ['Gigi', 'Pescoçuda', 'Mel', 'Pintinha', 'Sol', 'Canela', 'Pipoca', 'Nuvem', 'Amora', 'Zaza', 'Dourada', 'Fofinha'],
+  manedWolf: ['Guará', 'Cerrado', 'Ruivo', 'Canela', 'Pampa', 'Fogo', 'Trovão', 'Mel', 'Valente', 'Saci', 'Alecrim', 'Solzinho'],
+  butterfly: ['Borboletinha', 'Bella', 'Violeta', 'Flor', 'Arco', 'Lili', 'Celeste', 'Aurora', 'Pétala', 'Mel', 'Rubi', 'Brisa'],
+  capybara: ['Capi', 'Zen', 'Laranjinha', 'Bento', 'Pantaninho', 'Tangerina', 'Maracujá', 'Chico', 'Bolota', 'Fofura', 'Coco', 'Pipoca', 'Cajá', 'Bambu'],
+  jaguar: ['Pintada', 'Juma', 'Trovão', 'Amazônia', 'Sol', 'Raio', 'Valente', 'Dourada', 'Sombra', 'Yara', 'Tupã', 'Nala'],
+  toucan: ['Tuco', 'Bico', 'Manga', 'Tucaninho', 'Caju', 'Papaya', 'Colorido', 'Maracá', 'Zuzu', 'Pico', 'Sabiá', 'Curumim'],
+  blueMacaw: ['Ararinha', 'Blu', 'Celeste', 'Anil', 'Céu', 'Safira', 'Azulão', 'Tupã', 'Lili', 'Maracanã', 'Íris', 'Brisa'],
+  alligator: ['Cuca', 'Jacazinho', 'Verdejo', 'Lagoa', 'Pantanão', 'Croc', 'Teco', 'Bambino', 'Folha', 'Nilo', 'Sapo', 'Zeca'],
+  coati: ['Quati', 'Bando', 'Listrado', 'Riscado', 'Fubá', 'Cajá', 'Paco', 'Tico', 'Mico', 'Neco', 'Pipoca', 'Canela'],
+  anteater: ['Bandeira', 'Tamazinho', 'Longo', 'Fofinho', 'Cerrado', 'Bigode', 'Zuzu', 'Tatuí', 'Mel', 'Pampa', 'Chico', 'Caju'],
+  sloth: ['Soneca', 'Calminha', 'Preguiça', 'Folhinha', 'Abraço', 'Zen', 'Lento', 'Nuvem', 'Mimo', 'Dengo', 'Amora', 'Bambu'],
+  goldenLionTamarin: ['Douradinho', 'Mico', 'Sol', 'Jubinha', 'Tupi', 'Brilho', 'Alegria', 'Zuzu', 'Faísca', 'Mel', 'Pingo', 'Amarelinho'],
+  parrot: ['Loro', 'Zé', 'Verde', 'Tagarela', 'Curupira', 'Papo', 'Caju', 'Mengo', 'Kiko', 'Pipoca', 'Manga', 'Sol'],
+  pinkDolphin: ['Botinho', 'Iara', 'Rosinha', 'Coral', 'Rio', 'Lagoa', 'Pérola', 'Nuvem', 'Mimo', 'Estrela', 'Ondinha', 'Amora'],
+  armadillo: ['Tatuzinho', 'Bola', 'Casquinho', 'Canastra', 'Teco', 'Pebinha', 'Pedrinha', 'Rolando', 'Fubá', 'Chico', 'Tutu', 'Paçoca'],
+  elephant: ['Dumbo', 'Tromba', 'Trombeta', 'Bento', 'Nuvem', 'Giga', 'Pingo', 'Azulão', 'Cinzento', 'Mimo', 'Balú', 'Bolinha'],
+  penguin: ['Pingu', 'Gelinho', 'Frio', 'Floco', 'Pipoca', 'Polo', 'Bolinha', 'Smok', 'Neco', 'Neve', 'Patinho', 'Zuzu'],
+  polarBear: ['Polar', 'Neve', 'Floquinho', 'Ursinho', 'Gelo', 'Branquinho', 'Algodão', 'Aurora', 'Boreal', 'Nuvem', 'Mimo', 'Tutu'],
+  zebra: ['Listrada', 'Zezé', 'Pijama', 'Riscada', 'Savana', 'Pipoca', 'Zara', 'Relâmpago', 'Bolinha', 'Estrela', 'Trotinho', 'Zimba'],
+  monkey: ['Chita', 'Macacão', 'Banana', 'Kiko', 'Caco', 'Zuzu', 'Mico', 'Saltitante', 'Pipoca', 'Teco', 'Bambu', 'Lilo'],
+  bunny: ['Coelhinho', 'Cenoura', 'Algodão', 'Orelha', 'Pompóm', 'Pulinho', 'Fofinho', 'Lili', 'Mimi', 'Neve', 'Paçoca', 'Jujuba'],
+  piggy: ['Porquinho', 'Rosinha', 'Oinc', 'Bacon', 'Bolota', 'Fofura', 'Pudim', 'Pipoca', 'Chico', 'Mimo', 'Jujuba', 'Balú'],
+  cow: ['Mimosa', 'Malhada', 'Leitinho', 'Muu', 'Vavá', 'Pintada', 'Manchinha', 'Estrela', 'Amora', 'Pipoca', 'Belinha', 'Clarabela'],
+  sheep: ['Lãzinha', 'Algodão', 'Nuvem', 'Méé', 'Fofinha', 'Floco', 'Branca', 'Mimi', 'Pompóm', 'Carneirinho', 'Doce', 'Mel'],
+  fox: ['Raposinha', 'Ruiva', 'Astuta', 'Canela', 'Fogo', 'Laranjinha', 'Cauda', 'Pipa', 'Kitsune', 'Sol', 'Amora', 'Teco'],
+  owl: ['Corujinha', 'Sabida', 'Lua', 'Piu', 'Olhão', 'Noturna', 'Estrela', 'Peninha', 'Iris', 'Buba', 'Aurora', 'Mel'],
+  turtle: ['Tartaruga', 'Casquinho', 'Tuga', 'Marinha', 'Coral', 'Ondinha', 'Verde', 'Calma', 'Dona', 'Lili', 'Nemo', 'Estrela'],
+};
 
 interface PaletteSwatch {
   c1: string;
@@ -338,24 +213,7 @@ const KIDS_PALETTES: PaletteSwatch[] = [
   { c1: '#84a9ff', c2: '#ffb5e8', tail: '#84a9ff', label: 'Azul Anil' },
 ];
 
-const DOG_BREED_DEFAULTS: Record<
-  Exclude<
-    AnimalSpecies,
-    | 'cat'
-    | 'chicken'
-    | 'chick'
-    | 'mouse'
-    | 'lion'
-    | 'hippo'
-    | 'peacock'
-    | 'bee'
-    | 'chameleon'
-    | 'giraffe'
-    | 'manedWolf'
-    | 'butterfly'
-  >,
-  PaletteSwatch[]
-> = {
+const SPECIES_DEFAULTS: Record<Exclude<AnimalSpecies, 'cat'>, PaletteSwatch[]> = {
   corgi: [
     { c1: '#e68436', c2: '#ffffff', tail: '#e68436', label: 'Corgi Laranja' },
     { c1: '#f59e0b', c2: '#fff7ed', tail: '#f59e0b', label: 'Dourado' },
@@ -381,108 +239,218 @@ const DOG_BREED_DEFAULTS: Record<
     { c1: '#e8984c', c2: '#7c4527', tail: '#e8984c', label: 'Mel' },
     { c1: '#f9c74f', c2: '#8f5534', tail: '#f9c74f', label: 'Amarelo' },
   ],
-};
-
-const CHICKEN_BREED_DEFAULTS: Record<'chicken' | 'chick', PaletteSwatch[]> = {
   chicken: [
     { c1: '#ffffff', c2: '#ef4444', tail: '#fef08a', label: 'Branca' },
     { c1: '#f59e0b', c2: '#ef4444', tail: '#d97706', label: 'Dourada' },
     { c1: '#9ca3af', c2: '#ef4444', tail: '#6b7280', label: 'Carijó' },
     { c1: '#b46a46', c2: '#ef4444', tail: '#8b4e30', label: 'Canela' },
     { c1: '#f9a8d4', c2: '#ec4899', tail: '#f472b6', label: 'Rosa' },
-    { c1: '#7dd3fc', c2: '#f43f5e', tail: '#38bdf8', label: 'Azul Céu' },
   ],
   chick: [
     { c1: '#fde047', c2: '#f59e0b', tail: '#facc15', label: 'Amarelinho' },
     { c1: '#fed7aa', c2: '#fb923c', tail: '#fdba74', label: 'Pêssego' },
     { c1: '#fbcfe8', c2: '#f472b6', tail: '#f9a8d4', label: 'Rosinha' },
   ],
+  mouse: [
+    { c1: '#9ca3af', c2: '#f9a8d4', tail: '#f9a8d4', label: 'Cinza' },
+    { c1: '#f3f4f6', c2: '#fda4af', tail: '#fda4af', label: 'Branco' },
+    { c1: '#d9a066', c2: '#fbcfe8', tail: '#f9a8d4', label: 'Caramelo' },
+    { c1: '#c4b5fd', c2: '#f9a8d4', tail: '#f472b6', label: 'Lilás' },
+    { c1: '#93c5fd', c2: '#f9a8d4', tail: '#f9a8d4', label: 'Azul' },
+  ],
+  lion: [
+    { c1: '#fbbf24', c2: '#b45309', tail: '#fbbf24', label: 'Dourado' },
+    { c1: '#fb923c', c2: '#9a3412', tail: '#fb923c', label: 'Laranja' },
+    { c1: '#f59e0b', c2: '#78350f', tail: '#f59e0b', label: 'Mel' },
+    { c1: '#fde68a', c2: '#d97706', tail: '#fde68a', label: 'Creme' },
+  ],
+  hippo: [
+    { c1: '#a78bfa', c2: '#ddd6fe', tail: '#a78bfa', label: 'Lilás' },
+    { c1: '#94a3b8', c2: '#e2e8f0', tail: '#94a3b8', label: 'Cinza' },
+    { c1: '#60a5fa', c2: '#dbeafe', tail: '#60a5fa', label: 'Azul' },
+    { c1: '#f472b6', c2: '#fce7f3', tail: '#f472b6', label: 'Rosa' },
+  ],
+  peacock: [
+    { c1: '#0284c7', c2: '#22d3ee', tail: '#10b981', label: 'Azul Real' },
+    { c1: '#0d9488', c2: '#fde047', tail: '#22c55e', label: 'Esmeralda' },
+    { c1: '#7c3aed', c2: '#f472b6', tail: '#38bdf8', label: 'Violeta' },
+    { c1: '#ec4899', c2: '#fde047', tail: '#a855f7', label: 'Rosa Real' },
+  ],
+  bee: [
+    { c1: '#fbbf24', c2: '#3b3340', tail: '#bae6fd', label: 'Mel' },
+    { c1: '#fde047', c2: '#78350f', tail: '#e0f2fe', label: 'Amarela' },
+    { c1: '#fb923c', c2: '#431407', tail: '#fed7aa', label: 'Laranja' },
+    { c1: '#f472b6', c2: '#500724', tail: '#fce7f3', label: 'Rosa' },
+  ],
+  chameleon: [
+    { c1: '#22c55e', c2: '#fde047', tail: '#16a34a', label: 'Verde Limão' },
+    { c1: '#06b6d4', c2: '#f472b6', tail: '#0891b2', label: 'Turquesa' },
+    { c1: '#a855f7', c2: '#a3e635', tail: '#9333ea', label: 'Violeta' },
+    { c1: '#f97316', c2: '#38bdf8', tail: '#ea580c', label: 'Laranja' },
+  ],
+  giraffe: [
+    { c1: '#fbbf24', c2: '#92400e', tail: '#fbbf24', label: 'Dourada' },
+    { c1: '#fde047', c2: '#b45309', tail: '#fde047', label: 'Amarela' },
+    { c1: '#fdba74', c2: '#9a3412', tail: '#fdba74', label: 'Caramelo' },
+    { c1: '#f9a8d4', c2: '#be185d', tail: '#f9a8d4', label: 'Rosa' },
+  ],
+  manedWolf: [
+    { c1: '#ea580c', c2: '#292129', tail: '#ea580c', label: 'Ruivo' },
+    { c1: '#f97316', c2: '#3b2f35', tail: '#f97316', label: 'Laranja' },
+    { c1: '#d97706', c2: '#2b2129', tail: '#d97706', label: 'Caramelo' },
+    { c1: '#fbbf24', c2: '#451a03', tail: '#fbbf24', label: 'Dourado' },
+  ],
+  butterfly: [
+    { c1: '#fb923c', c2: '#fef08a', tail: '#f97316', label: 'Laranja' },
+    { c1: '#38bdf8', c2: '#e0f2fe', tail: '#2563eb', label: 'Azul Morpho' },
+    { c1: '#f472b6', c2: '#fde047', tail: '#ec4899', label: 'Rosa' },
+    { c1: '#a855f7', c2: '#f9a8d4', tail: '#7c3aed', label: 'Violeta' },
+  ],
+  // 24 Novos Animais
+  capybara: [
+    { c1: '#a66b46', c2: '#e6c29f', tail: '#8d5634', label: 'Caramelo' },
+    { c1: '#b87a52', c2: '#f3d9b8', tail: '#9c623d', label: 'Canela' },
+    { c1: '#8c5a3c', c2: '#dfc0a0', tail: '#74482d', label: 'Chocolate' },
+    { c1: '#d49a6a', c2: '#faebd7', tail: '#b97e50', label: 'Mel' },
+  ],
+  jaguar: [
+    { c1: '#f59e0b', c2: '#451a03', tail: '#f59e0b', label: 'Dourada' },
+    { c1: '#fbbf24', c2: '#572808', tail: '#fbbf24', label: 'Amarela' },
+    { c1: '#fb923c', c2: '#3f1d0b', tail: '#fb923c', label: 'Laranja' },
+    { c1: '#4b5563', c2: '#1f2937', tail: '#374151', label: 'Pantera' },
+  ],
+  toucan: [
+    { c1: '#26232b', c2: '#fb923c', tail: '#fde047', label: 'Preto & Sol' },
+    { c1: '#1f2937', c2: '#f97316', tail: '#facc15', label: 'Laranja' },
+    { c1: '#312e81', c2: '#fb7185', tail: '#fde047', label: 'Anil' },
+  ],
+  blueMacaw: [
+    { c1: '#0284c7', c2: '#fde047', tail: '#0369a1', label: 'Azul Celeste' },
+    { c1: '#2563eb', c2: '#facc15', tail: '#1d4ed8', label: 'Azul Real' },
+    { c1: '#0ea5e9', c2: '#fbbf24', tail: '#0284c7', label: 'Turquesa' },
+  ],
+  alligator: [
+    { c1: '#22c55e', c2: '#bbf7d0', tail: '#16a34a', label: 'Verde' },
+    { c1: '#16a34a', c2: '#dcfce7', tail: '#15803d', label: 'Floresta' },
+    { c1: '#84cc16', c2: '#ecfccb', tail: '#65a30d', label: 'Limão' },
+    { c1: '#10b981', c2: '#d1fae5', tail: '#059669', label: 'Esmeralda' },
+  ],
+  coati: [
+    { c1: '#9a6248', c2: '#3b2c26', tail: '#9a6248', label: 'Castanho' },
+    { c1: '#b47449', c2: '#2e221e', tail: '#b47449', label: 'Canela' },
+    { c1: '#7c4d35', c2: '#271e1c', tail: '#7c4d35', label: 'Chocolate' },
+  ],
+  anteater: [
+    { c1: '#78685c', c2: '#1f1b24', tail: '#5e5046', label: 'Cinza & Faixa' },
+    { c1: '#9c7a56', c2: '#29222b', tail: '#7c5d3f', label: 'Castanho' },
+    { c1: '#64748b', c2: '#1e293b', tail: '#475569', label: 'Prata' },
+  ],
+  sloth: [
+    { c1: '#a89078', c2: '#f5ebe0', tail: '#8d7560', label: 'Bege' },
+    { c1: '#9a7b5c', c2: '#f3e5d8', tail: '#7d6247', label: 'Castanho' },
+    { c1: '#b5a492', c2: '#faf3eb', tail: '#968472', label: 'Cinza Claro' },
+  ],
+  goldenLionTamarin: [
+    { c1: '#f97316', c2: '#fde047', tail: '#ea580c', label: 'Ouro Vivo' },
+    { c1: '#fb923c', c2: '#fef08a', tail: '#f97316', label: 'Laranja Sol' },
+    { c1: '#f59e0b', c2: '#fde68a', tail: '#d97706', label: 'Dourado' },
+  ],
+  parrot: [
+    { c1: '#22c55e', c2: '#fde047', tail: '#16a34a', label: 'Verde Brasil' },
+    { c1: '#16a34a', c2: '#38bdf8', tail: '#15803d', label: 'Verde & Azul' },
+    { c1: '#4ade80', c2: '#fb7185', tail: '#22c55e', label: 'Tropical' },
+  ],
+  pinkDolphin: [
+    { c1: '#f9a8d4', c2: '#fdf2f8', tail: '#f472b6', label: 'Rosa Claro' },
+    { c1: '#f472b6', c2: '#fce7f3', tail: '#ec4899', label: 'Rosa Vivo' },
+    { c1: '#fda4af', c2: '#fff1f2', tail: '#fb7185', label: 'Coral Rosado' },
+  ],
+  armadillo: [
+    { c1: '#a88b73', c2: '#f5e6d3', tail: '#8b6f58', label: 'Areia' },
+    { c1: '#8e735b', c2: '#ead8c5', tail: '#735a45', label: 'Terra' },
+    { c1: '#94a3b8', c2: '#f1f5f9', tail: '#64748b', label: 'Cinza' },
+  ],
+  elephant: [
+    { c1: '#94a3b8', c2: '#e2e8f0', tail: '#94a3b8', label: 'Cinza' },
+    { c1: '#7dd3fc', c2: '#e0f2fe', tail: '#38bdf8', label: 'Azul Bebê' },
+    { c1: '#f9a8d4', c2: '#fce7f3', tail: '#f472b6', label: 'Rosa' },
+    { c1: '#c4b5fd', c2: '#ede9fe', tail: '#a78bfa', label: 'Lilás' },
+  ],
+  penguin: [
+    { c1: '#272936', c2: '#ffffff', tail: '#272936', label: 'Clássico' },
+    { c1: '#334155', c2: '#f8fafc', tail: '#334155', label: 'Azul Marinho' },
+    { c1: '#60a5fa', c2: '#ffffff', tail: '#3b82f6', label: 'Azul Gelo' },
+  ],
+  polarBear: [
+    { c1: '#ffffff', c2: '#dbeafe', tail: '#f8fafc', label: 'Branco Neve' },
+    { c1: '#f8fafc', c2: '#bae6fd', tail: '#f1f5f9', label: 'Gelo' },
+    { c1: '#fffbeb', c2: '#e0f2fe', tail: '#fef3c7', label: 'Creme' },
+  ],
+  zebra: [
+    { c1: '#ffffff', c2: '#26232b', tail: '#26232b', label: 'Branca & Preta' },
+    { c1: '#f8fafc', c2: '#4338ca', tail: '#4338ca', label: 'Anil' },
+    { c1: '#fff1f2', c2: '#db2777', tail: '#db2777', label: 'Rosa Listrada' },
+  ],
+  monkey: [
+    { c1: '#9a5b32', c2: '#fcd9b6', tail: '#804926', label: 'Marrom' },
+    { c1: '#b97343', c2: '#fde2c4', tail: '#9e5d32', label: 'Caramelo' },
+    { c1: '#7c4727', c2: '#fbd0a8', tail: '#63371c', label: 'Chocolate' },
+  ],
+  bunny: [
+    { c1: '#ffffff', c2: '#f9a8d4', tail: '#ffffff', label: 'Branco' },
+    { c1: '#fbcfe8', c2: '#f472b6', tail: '#fbcfe8', label: 'Rosa' },
+    { c1: '#cbd5e1', c2: '#f9a8d4', tail: '#cbd5e1', label: 'Cinza' },
+    { c1: '#e6c9a8', c2: '#fda4af', tail: '#e6c9a8', label: 'Caramelo' },
+  ],
+  piggy: [
+    { c1: '#f9a8d4', c2: '#f472b6', tail: '#f472b6', label: 'Rosa' },
+    { c1: '#fbcfe8', c2: '#ec4899', tail: '#f472b6', label: 'Chiclete' },
+    { c1: '#fda4af', c2: '#fb7185', tail: '#fb7185', label: 'Pêssego' },
+  ],
+  cow: [
+    { c1: '#ffffff', c2: '#27242e', tail: '#27242e', label: 'Malhada' },
+    { c1: '#fff7ed', c2: '#9a5b32', tail: '#9a5b32', label: 'Caramelo' },
+    { c1: '#fdf2f8', c2: '#ec4899', tail: '#ec4899', label: 'Morango' },
+  ],
+  sheep: [
+    { c1: '#ffffff', c2: '#f5d0b5', tail: '#ffffff', label: 'Branca' },
+    { c1: '#fef3c7', c2: '#eab38f', tail: '#fef3c7', label: 'Creme' },
+    { c1: '#fce7f3', c2: '#f5c2b3', tail: '#fce7f3', label: 'Algodão Doce' },
+  ],
+  fox: [
+    { c1: '#f97316', c2: '#ffffff', tail: '#f97316', label: 'Laranja' },
+    { c1: '#ea580c', c2: '#fff7ed', tail: '#ea580c', label: 'Ruiva' },
+    { c1: '#fb7185', c2: '#ffffff', tail: '#fb7185', label: 'Coral' },
+  ],
+  owl: [
+    { c1: '#9c6b49', c2: '#f5dfc6', tail: '#7d5235', label: 'Castanha' },
+    { c1: '#8b5cf6', c2: '#ede9fe', tail: '#7c3aed', label: 'Lilás' },
+    { c1: '#38bdf8', c2: '#e0f2fe', tail: '#0284c7', label: 'Azul' },
+    { c1: '#f472b6', c2: '#fce7f3', tail: '#db2777', label: 'Rosa' },
+  ],
+  turtle: [
+    { c1: '#22c55e', c2: '#15803d', tail: '#4ade80', label: 'Verde' },
+    { c1: '#14b8a6', c2: '#0f766e', tail: '#5eead4', label: 'Turquesa' },
+    { c1: '#84cc16', c2: '#4d7c0f', tail: '#bef264', label: 'Limão' },
+  ],
 };
-
-const MOUSE_BREED_DEFAULTS: PaletteSwatch[] = [
-  { c1: '#9ca3af', c2: '#f9a8d4', tail: '#f9a8d4', label: 'Cinza' },
-  { c1: '#f3f4f6', c2: '#fda4af', tail: '#fda4af', label: 'Branco' },
-  { c1: '#d9a066', c2: '#fbcfe8', tail: '#f9a8d4', label: 'Caramelo' },
-  { c1: '#c4b5fd', c2: '#f9a8d4', tail: '#f472b6', label: 'Lilás' },
-  { c1: '#93c5fd', c2: '#f9a8d4', tail: '#f9a8d4', label: 'Azul' },
-  { c1: '#f9a8d4', c2: '#fce7f3', tail: '#f472b6', label: 'Rosa' },
-];
-
-const LION_BREED_DEFAULTS: PaletteSwatch[] = [
-  { c1: '#fbbf24', c2: '#b45309', tail: '#fbbf24', label: 'Dourado' },
-  { c1: '#fb923c', c2: '#9a3412', tail: '#fb923c', label: 'Laranja' },
-  { c1: '#f59e0b', c2: '#78350f', tail: '#f59e0b', label: 'Mel' },
-  { c1: '#fde68a', c2: '#d97706', tail: '#fde68a', label: 'Creme' },
-  { c1: '#f87171', c2: '#be123c', tail: '#f87171', label: 'Coral' },
-  { c1: '#eab308', c2: '#854d0e', tail: '#eab308', label: 'Amarelo' },
-];
-
-const HIPPO_BREED_DEFAULTS: PaletteSwatch[] = [
-  { c1: '#a78bfa', c2: '#ddd6fe', tail: '#a78bfa', label: 'Lilás' },
-  { c1: '#94a3b8', c2: '#e2e8f0', tail: '#94a3b8', label: 'Cinza' },
-  { c1: '#60a5fa', c2: '#dbeafe', tail: '#60a5fa', label: 'Azul' },
-  { c1: '#f472b6', c2: '#fce7f3', tail: '#f472b6', label: 'Rosa' },
-  { c1: '#34d399', c2: '#d1fae5', tail: '#34d399', label: 'Menta' },
-  { c1: '#c084fc', c2: '#f3e8ff', tail: '#c084fc', label: 'Lavanda' },
-];
-
-const PEACOCK_BREED_DEFAULTS: PaletteSwatch[] = [
-  { c1: '#0284c7', c2: '#22d3ee', tail: '#10b981', label: 'Azul Real' },
-  { c1: '#0d9488', c2: '#fde047', tail: '#22c55e', label: 'Esmeralda' },
-  { c1: '#7c3aed', c2: '#f472b6', tail: '#38bdf8', label: 'Violeta' },
-  { c1: '#2563eb', c2: '#a3e635', tail: '#14b8a6', label: 'Safira' },
-  { c1: '#ec4899', c2: '#fde047', tail: '#a855f7', label: 'Rosa Real' },
-  { c1: '#f8fafc', c2: '#93c5fd', tail: '#bae6fd', label: 'Branco' },
-];
-
-const BEE_BREED_DEFAULTS: PaletteSwatch[] = [
-  { c1: '#fbbf24', c2: '#3b3340', tail: '#bae6fd', label: 'Mel' },
-  { c1: '#fde047', c2: '#78350f', tail: '#e0f2fe', label: 'Amarela' },
-  { c1: '#fb923c', c2: '#431407', tail: '#fed7aa', label: 'Laranja' },
-  { c1: '#f472b6', c2: '#500724', tail: '#fce7f3', label: 'Rosa' },
-  { c1: '#a78bfa', c2: '#3b0764', tail: '#ede9fe', label: 'Lilás' },
-  { c1: '#34d399', c2: '#064e3b', tail: '#d1fae5', label: 'Menta' },
-];
-
-const CHAMELEON_BREED_DEFAULTS: PaletteSwatch[] = [
-  { c1: '#22c55e', c2: '#fde047', tail: '#16a34a', label: 'Verde Limão' },
-  { c1: '#06b6d4', c2: '#f472b6', tail: '#0891b2', label: 'Turquesa' },
-  { c1: '#a855f7', c2: '#a3e635', tail: '#9333ea', label: 'Violeta' },
-  { c1: '#f97316', c2: '#38bdf8', tail: '#ea580c', label: 'Laranja' },
-  { c1: '#ec4899', c2: '#fde047', tail: '#db2777', label: 'Rosa' },
-  { c1: '#3b82f6', c2: '#34d399', tail: '#2563eb', label: 'Azul' },
-];
-
-const GIRAFFE_BREED_DEFAULTS: PaletteSwatch[] = [
-  { c1: '#fbbf24', c2: '#92400e', tail: '#fbbf24', label: 'Dourada' },
-  { c1: '#fde047', c2: '#b45309', tail: '#fde047', label: 'Amarela' },
-  { c1: '#fdba74', c2: '#9a3412', tail: '#fdba74', label: 'Caramelo' },
-  { c1: '#f9a8d4', c2: '#be185d', tail: '#f9a8d4', label: 'Rosa' },
-  { c1: '#7dd3fc', c2: '#0369a1', tail: '#7dd3fc', label: 'Azul Céu' },
-  { c1: '#a7f3d0', c2: '#047857', tail: '#a7f3d0', label: 'Menta' },
-];
-
-const MANED_WOLF_BREED_DEFAULTS: PaletteSwatch[] = [
-  { c1: '#ea580c', c2: '#292129', tail: '#ea580c', label: 'Ruivo' },
-  { c1: '#f97316', c2: '#3b2f35', tail: '#f97316', label: 'Laranja' },
-  { c1: '#d97706', c2: '#2b2129', tail: '#d97706', label: 'Caramelo' },
-  { c1: '#fbbf24', c2: '#451a03', tail: '#fbbf24', label: 'Dourado' },
-  { c1: '#fb7185', c2: '#4c1d3d', tail: '#fb7185', label: 'Coral' },
-  { c1: '#a855f7', c2: '#2e1065', tail: '#a855f7', label: 'Violeta' },
-];
-
-const BUTTERFLY_BREED_DEFAULTS: PaletteSwatch[] = [
-  { c1: '#fb923c', c2: '#fef08a', tail: '#f97316', label: 'Laranja' },
-  { c1: '#38bdf8', c2: '#e0f2fe', tail: '#2563eb', label: 'Azul Morpho' },
-  { c1: '#f472b6', c2: '#fde047', tail: '#ec4899', label: 'Rosa' },
-  { c1: '#a855f7', c2: '#f9a8d4', tail: '#7c3aed', label: 'Violeta' },
-  { c1: '#fde047', c2: '#fb7185', tail: '#f59e0b', label: 'Amarela' },
-  { c1: '#34d399', c2: '#fef08a', tail: '#10b981', label: 'Menta' },
-];
 
 const PATTERNS: CatPattern[] = ['tabby', 'calico', 'plain'];
 
-const ACCESSORIES: CatAccessory[] = ['none', 'none', 'bow', 'crown', 'partyHat', 'glasses', 'starClip'];
+const ACCESSORIES: CatAccessory[] = [
+  'none',
+  'none',
+  'partyHat',
+  'glasses',
+  'bow',
+  'bowtie',
+  'crown',
+  'scarf',
+  'santaHat',
+  'beeAntennae',
+  'wings',
+  'starClip',
+];
 
 export const SOLO_ANIMATIONS: SoloAnimationMeta[] = [
   { id: 'springWobble', label: 'Mola Maluca' },
@@ -513,7 +481,7 @@ export const ANIMATION_FORMATS: AnimationMeta[] = [
   {
     id: 'musicalBounce',
     label: 'Pula-Pula Musical',
-    description: 'Saltinhos rítmicos com efeito elástico no ritmo da música.',
+    description: 'Saltinhos rítmicos sincronizados no beat exato da música.',
   },
   {
     id: 'peekabooBox',
@@ -578,6 +546,78 @@ export const ANIMATION_FORMATS: AnimationMeta[] = [
 ];
 
 export const SCENARIOS: ScenarioMeta[] = [
+  {
+    id: 'cerrado',
+    label: 'Cerrado',
+    description: 'Campos dourados do cerrado com ipê florido, terra vermelha e sol vibrante (Lobo-guará).',
+    skyTop: '#38bdf8',
+    skyBottom: '#fef08a',
+    floorColor: '#eab308',
+    accentHex: '#ea580c',
+  },
+  {
+    id: 'pantanal',
+    label: 'Pantanal',
+    description: 'Águas calmas com aguapés floridos, barranco verde e tuiuiús ao longe (Capivara, Jacaré).',
+    skyTop: '#7dd3fc',
+    skyBottom: '#fef9c3',
+    floorColor: '#22c55e',
+    accentHex: '#0284c7',
+  },
+  {
+    id: 'amazonia',
+    label: 'Amazônia',
+    description: 'Floresta exuberante com cipós, orquídeas, rio amazônico e vitórias-régias (Arara, Preguiça).',
+    skyTop: '#34d399',
+    skyBottom: '#d9f99d',
+    floorColor: '#16a34a',
+    accentHex: '#15803d',
+  },
+  {
+    id: 'savana',
+    label: 'Savana',
+    description: 'Pôr do sol dourado com acácias clássicas e gramado avermelhado (Leão, Girafa, Zebra, Elefante).',
+    skyTop: '#fb923c',
+    skyBottom: '#fde047',
+    floorColor: '#eab308',
+    accentHex: '#d97706',
+  },
+  {
+    id: 'poloNorte',
+    label: 'Polo Norte',
+    description: 'Aurora boreal mágica no céu, iglu fofinho, gelo brilhante e neve caindo (Pinguim, Urso polar).',
+    skyTop: '#1e3a8a',
+    skyBottom: '#93c5fd',
+    floorColor: '#e0f2fe',
+    accentHex: '#38bdf8',
+  },
+  {
+    id: 'oceanBubbles',
+    label: 'Fundo do Mar',
+    description: 'Águas turquesa, corais coloridos, bolhas e areia macia (Boto, Tartaruga).',
+    skyTop: '#0ea5e9',
+    skyBottom: '#67e8f9',
+    floorColor: '#fde68a',
+    accentHex: '#06b6d4',
+  },
+  {
+    id: 'fazenda',
+    label: 'Fazenda',
+    description: 'Celeiro vermelho, moinho de vento, feno dourado e pasto verdinho (Vaquinha, Porquinho, Ovelha).',
+    skyTop: '#60a5fa',
+    skyBottom: '#dbeafe',
+    floorColor: '#4ade80',
+    accentHex: '#ef4444',
+  },
+  {
+    id: 'natal',
+    label: 'Natal',
+    description: 'Árvore iluminada com estrelas e presentes, guirlandas, luzinhas e neve suave.',
+    skyTop: '#1e1b4b',
+    skyBottom: '#312e81',
+    floorColor: '#f1f5f9',
+    accentHex: '#ef4444',
+  },
   {
     id: 'craftTable',
     label: 'Mesa de Madeira',
@@ -677,15 +717,6 @@ export const SCENARIOS: ScenarioMeta[] = [
     floorColor: '#4338ca',
     accentHex: '#fbbf24',
   },
-  {
-    id: 'oceanBubbles',
-    label: 'Fundo do Mar',
-    description: 'Águas turquesa, corais coloridos, bolhas e areia macia.',
-    skyTop: '#0ea5e9',
-    skyBottom: '#67e8f9',
-    floorColor: '#fde68a',
-    accentHex: '#06b6d4',
-  },
 ];
 
 function uid(): string {
@@ -697,41 +728,67 @@ export function pickRandomSoloAnim(): CatSoloAnimationId {
 }
 
 export function defaultPaletteForSpecies(species: AnimalSpecies): PaletteSwatch {
-  if (species === 'cat') {
-    return KIDS_PALETTES[0];
-  }
-  if (species === 'chicken' || species === 'chick') {
-    return CHICKEN_BREED_DEFAULTS[species][0];
-  }
-  if (species === 'mouse') {
-    return MOUSE_BREED_DEFAULTS[0];
-  }
-  if (species === 'lion') {
-    return LION_BREED_DEFAULTS[0];
-  }
-  if (species === 'hippo') {
-    return HIPPO_BREED_DEFAULTS[0];
-  }
-  if (species === 'peacock') {
-    return PEACOCK_BREED_DEFAULTS[0];
-  }
-  if (species === 'bee') {
-    return BEE_BREED_DEFAULTS[0];
-  }
-  if (species === 'chameleon') {
-    return CHAMELEON_BREED_DEFAULTS[0];
-  }
-  if (species === 'giraffe') {
-    return GIRAFFE_BREED_DEFAULTS[0];
-  }
-  if (species === 'manedWolf') {
-    return MANED_WOLF_BREED_DEFAULTS[0];
-  }
-  if (species === 'butterfly') {
-    return BUTTERFLY_BREED_DEFAULTS[0];
-  }
-  return DOG_BREED_DEFAULTS[species][0];
+  if (species === 'cat') return KIDS_PALETTES[0];
+  return SPECIES_DEFAULTS[species][0];
 }
+
+const MODE_TO_SPECIES: Partial<Record<AnimalPackMode, AnimalSpecies>> = {
+  mice: 'mouse',
+  lions: 'lion',
+  hippos: 'hippo',
+  peacocks: 'peacock',
+  bees: 'bee',
+  chameleons: 'chameleon',
+  giraffes: 'giraffe',
+  manedWolves: 'manedWolf',
+  butterflies: 'butterfly',
+  capybaras: 'capybara',
+  jaguars: 'jaguar',
+  toucans: 'toucan',
+  blueMacaws: 'blueMacaw',
+  alligators: 'alligator',
+  coatis: 'coati',
+  anteaters: 'anteater',
+  sloths: 'sloth',
+  tamarins: 'goldenLionTamarin',
+  parrots: 'parrot',
+  pinkDolphins: 'pinkDolphin',
+  armadillos: 'armadillo',
+  elephants: 'elephant',
+  penguins: 'penguin',
+  polarBears: 'polarBear',
+  zebras: 'zebra',
+  monkeys: 'monkey',
+  bunnies: 'bunny',
+  piggies: 'piggy',
+  cows: 'cow',
+  sheep: 'sheep',
+  foxes: 'fox',
+  owls: 'owl',
+  turtles: 'turtle',
+};
+
+const ALL_MIXED_SPECIES: AnimalSpecies[] = [
+  ...BRAZILIAN_SPECIES,
+  'elephant',
+  'penguin',
+  'polarBear',
+  'zebra',
+  'monkey',
+  'bunny',
+  'piggy',
+  'cow',
+  'sheep',
+  'fox',
+  'owl',
+  'turtle',
+  'cat',
+  'corgi',
+  'lion',
+  'hippo',
+  'giraffe',
+  'butterfly',
+];
 
 export function createRandomCat(
   index = 0,
@@ -745,272 +802,40 @@ export function createRandomCat(
     species = DOG_BREEDS[index < DOG_BREEDS.length ? index : Math.floor(Math.random() * DOG_BREEDS.length)];
   } else if (modeOrSpecies === 'chickens') {
     species = index % 4 === 3 ? 'chick' : 'chicken';
-  } else if (modeOrSpecies === 'mice') {
-    species = 'mouse';
-  } else if (modeOrSpecies === 'lions') {
-    species = 'lion';
-  } else if (modeOrSpecies === 'hippos') {
-    species = 'hippo';
-  } else if (modeOrSpecies === 'peacocks') {
-    species = 'peacock';
-  } else if (modeOrSpecies === 'bees') {
-    species = 'bee';
-  } else if (modeOrSpecies === 'chameleons') {
-    species = 'chameleon';
-  } else if (modeOrSpecies === 'giraffes') {
-    species = 'giraffe';
-  } else if (modeOrSpecies === 'manedWolves') {
-    species = 'manedWolf';
-  } else if (modeOrSpecies === 'butterflies') {
-    species = 'butterfly';
+  } else if (modeOrSpecies === 'brazilian') {
+    species = BRAZILIAN_SPECIES[index % BRAZILIAN_SPECIES.length];
   } else if (modeOrSpecies === 'mixed') {
-    const slot = index % 12;
-    if (slot === 0) species = 'cat';
-    else if (slot === 1) species = DOG_BREEDS[Math.floor(Math.random() * DOG_BREEDS.length)];
-    else if (slot === 2) species = index % 24 === 14 ? 'chick' : 'chicken';
-    else if (slot === 3) species = 'mouse';
-    else if (slot === 4) species = 'lion';
-    else if (slot === 5) species = 'hippo';
-    else if (slot === 6) species = 'peacock';
-    else if (slot === 7) species = 'bee';
-    else if (slot === 8) species = 'chameleon';
-    else if (slot === 9) species = 'giraffe';
-    else if (slot === 10) species = 'manedWolf';
-    else species = 'butterfly';
+    species = ALL_MIXED_SPECIES[index % ALL_MIXED_SPECIES.length];
+  } else if (modeOrSpecies in MODE_TO_SPECIES) {
+    species = MODE_TO_SPECIES[modeOrSpecies as AnimalPackMode]!;
   } else {
-    species = modeOrSpecies;
+    species = modeOrSpecies as AnimalSpecies;
   }
 
-  const isDog = isDogSpecies(species);
-  const isChicken = isChickenSpecies(species);
-  const isMouse = isMouseSpecies(species);
-  const isLion = isLionSpecies(species);
-  const isHippo = isHippoSpecies(species);
-  const isPeacock = isPeacockSpecies(species);
-  const isBee = isBeeSpecies(species);
-  const isChameleon = isChameleonSpecies(species);
-  const isGiraffe = isGiraffeSpecies(species);
-  const isManedWolf = isManedWolfSpecies(species);
-  const isButterfly = isButterflySpecies(species);
-  const rawNames = isButterfly
-    ? BUTTERFLY_NAMES
-    : isManedWolf
-      ? MANED_WOLF_NAMES
-      : isGiraffe
-        ? GIRAFFE_NAMES
-        : isChameleon
-          ? CHAMELEON_NAMES
-          : isBee
-            ? BEE_NAMES
-            : isPeacock
-              ? PEACOCK_NAMES
-              : isHippo
-                ? HIPPO_NAMES
-                : isLion
-                  ? LION_NAMES
-                  : isMouse
-                    ? MOUSE_NAMES
-                    : isChicken
-                      ? CHICKEN_NAMES
-                      : isDog
-                        ? DOG_NAMES
-                        : CAT_NAMES;
+  const rawNames = SPECIES_NAMES[species] ?? SPECIES_NAMES.cat;
   const availableNames = rawNames.filter((n) => !usedNames.has(n));
   const namePool = availableNames.length > 0 ? availableNames : rawNames;
   const name = namePool[Math.floor(Math.random() * namePool.length)];
   usedNames.add(name);
 
-  if (species === 'butterfly') {
-    const swatch = BUTTERFLY_BREED_DEFAULTS[index % BUTTERFLY_BREED_DEFAULTS.length];
-    const accessory = ACCESSORIES[Math.floor(Math.random() * ACCESSORIES.length)];
-    const pattern: CatPattern = PATTERNS[Math.floor(Math.random() * PATTERNS.length)];
-    return {
-      id: `butterfly-${uid()}`,
-      species: 'butterfly',
-      name,
-      pattern,
-      c1: swatch.c1,
-      c2: swatch.c2,
-      tail: swatch.tail,
-      colorLabel: swatch.label,
-      accessory,
-      soloAnim: pickRandomSoloAnim(),
-    };
-  }
-
-  if (species === 'manedWolf') {
-    const swatch = MANED_WOLF_BREED_DEFAULTS[index % MANED_WOLF_BREED_DEFAULTS.length];
-    const accessory = ACCESSORIES[Math.floor(Math.random() * ACCESSORIES.length)];
-    return {
-      id: `wolf-${uid()}`,
-      species: 'manedWolf',
-      name,
-      pattern: 'plain',
-      c1: swatch.c1,
-      c2: swatch.c2,
-      tail: swatch.tail,
-      colorLabel: swatch.label,
-      accessory,
-      soloAnim: pickRandomSoloAnim(),
-    };
-  }
-
-  if (species === 'giraffe') {
-    const swatch = GIRAFFE_BREED_DEFAULTS[index % GIRAFFE_BREED_DEFAULTS.length];
-    const accessory = ACCESSORIES[Math.floor(Math.random() * ACCESSORIES.length)];
-    return {
-      id: `giraffe-${uid()}`,
-      species: 'giraffe',
-      name,
-      pattern: 'plain',
-      c1: swatch.c1,
-      c2: swatch.c2,
-      tail: swatch.tail,
-      colorLabel: swatch.label,
-      accessory,
-      soloAnim: pickRandomSoloAnim(),
-    };
-  }
-
-  if (species === 'chameleon') {
-    const swatch = CHAMELEON_BREED_DEFAULTS[index % CHAMELEON_BREED_DEFAULTS.length];
-    const accessory = ACCESSORIES[Math.floor(Math.random() * ACCESSORIES.length)];
-    const pattern: CatPattern = PATTERNS[Math.floor(Math.random() * PATTERNS.length)];
-    return {
-      id: `chameleon-${uid()}`,
-      species: 'chameleon',
-      name,
-      pattern,
-      c1: swatch.c1,
-      c2: swatch.c2,
-      tail: swatch.tail,
-      colorLabel: swatch.label,
-      accessory,
-      soloAnim: pickRandomSoloAnim(),
-    };
-  }
-
-  if (species === 'bee') {
-    const swatch = BEE_BREED_DEFAULTS[index % BEE_BREED_DEFAULTS.length];
-    const accessory = ACCESSORIES[Math.floor(Math.random() * ACCESSORIES.length)];
-    return {
-      id: `bee-${uid()}`,
-      species: 'bee',
-      name,
-      pattern: 'plain',
-      c1: swatch.c1,
-      c2: swatch.c2,
-      tail: swatch.tail,
-      colorLabel: swatch.label,
-      accessory,
-      soloAnim: pickRandomSoloAnim(),
-    };
-  }
-
-  if (species === 'peacock') {
-    const swatch = PEACOCK_BREED_DEFAULTS[index % PEACOCK_BREED_DEFAULTS.length];
-    const accessory =
-      index === 0 && Math.random() < 0.45
-        ? 'crown'
-        : ACCESSORIES[Math.floor(Math.random() * ACCESSORIES.length)];
-    return {
-      id: `peacock-${uid()}`,
-      species: 'peacock',
-      name,
-      pattern: 'plain',
-      c1: swatch.c1,
-      c2: swatch.c2,
-      tail: swatch.tail,
-      colorLabel: swatch.label,
-      accessory,
-      soloAnim: pickRandomSoloAnim(),
-    };
-  }
-
-  if (species === 'hippo') {
-    const swatch = HIPPO_BREED_DEFAULTS[index % HIPPO_BREED_DEFAULTS.length];
-    const accessory = ACCESSORIES[Math.floor(Math.random() * ACCESSORIES.length)];
-    return {
-      id: `hippo-${uid()}`,
-      species: 'hippo',
-      name,
-      pattern: 'plain',
-      c1: swatch.c1,
-      c2: swatch.c2,
-      tail: swatch.tail,
-      colorLabel: swatch.label,
-      accessory,
-      soloAnim: pickRandomSoloAnim(),
-    };
-  }
-
-  if (species === 'lion') {
-    const swatch = LION_BREED_DEFAULTS[index % LION_BREED_DEFAULTS.length];
-    const accessory =
-      index === 0 && Math.random() < 0.55
-        ? 'crown'
-        : ACCESSORIES[Math.floor(Math.random() * ACCESSORIES.length)];
-    return {
-      id: `lion-${uid()}`,
-      species: 'lion',
-      name,
-      pattern: 'plain',
-      c1: swatch.c1,
-      c2: swatch.c2,
-      tail: swatch.tail,
-      colorLabel: swatch.label,
-      accessory,
-      soloAnim: pickRandomSoloAnim(),
-    };
-  }
-
-  if (species === 'mouse') {
-    const swatch = MOUSE_BREED_DEFAULTS[index % MOUSE_BREED_DEFAULTS.length];
-    const accessory = ACCESSORIES[Math.floor(Math.random() * ACCESSORIES.length)];
-    const pattern: CatPattern = PATTERNS[Math.floor(Math.random() * PATTERNS.length)];
-    return {
-      id: `mouse-${uid()}`,
-      species: 'mouse',
-      name,
-      pattern,
-      c1: swatch.c1,
-      c2: swatch.c2,
-      tail: swatch.tail,
-      colorLabel: swatch.label,
-      accessory,
-      soloAnim: pickRandomSoloAnim(),
-    };
-  }
-
-  if (species === 'chicken' || species === 'chick') {
-    const swatches = CHICKEN_BREED_DEFAULTS[species];
-    const swatch = swatches[index % swatches.length];
-    const accessory = ACCESSORIES[Math.floor(Math.random() * ACCESSORIES.length)];
-    const pattern: CatPattern =
-      species === 'chick' ? 'plain' : PATTERNS[Math.floor(Math.random() * PATTERNS.length)];
-    return {
-      id: `hen-${uid()}`,
-      species,
-      name,
-      pattern,
-      c1: swatch.c1,
-      c2: swatch.c2,
-      tail: swatch.tail,
-      colorLabel: swatch.label,
-      accessory,
-      soloAnim: pickRandomSoloAnim(),
-    };
-  }
-
   if (species !== 'cat') {
-    const swatches = DOG_BREED_DEFAULTS[species];
-    const swatch = swatches[index === 0 ? 0 : Math.floor(Math.random() * swatches.length)];
-    const accessory = ACCESSORIES[Math.floor(Math.random() * ACCESSORIES.length)];
+    const swatches = SPECIES_DEFAULTS[species];
+    const swatch = swatches[index % swatches.length];
+    const accessory =
+      index === 0 && Math.random() < 0.35
+        ? 'crown'
+        : ACCESSORIES[Math.floor(Math.random() * ACCESSORIES.length)];
+    const pattern: CatPattern =
+      species === 'dalmatian'
+        ? 'calico'
+        : species === 'chicken' || species === 'mouse' || species === 'chameleon' || species === 'butterfly'
+          ? PATTERNS[Math.floor(Math.random() * PATTERNS.length)]
+          : 'plain';
     return {
-      id: `pet-${uid()}`,
+      id: `${species}-${uid()}`,
       species,
       name,
-      pattern: species === 'dalmatian' ? 'calico' : 'plain',
+      pattern,
       c1: swatch.c1,
       c2: swatch.c2,
       tail: swatch.tail,
@@ -1048,6 +873,24 @@ export function createRandomCat(
   };
 }
 
+/**
+ * Ensures 1 pet in the cast is the special Golden surprise (suspense!)
+ * and 1 different pet is the cute Baby (menorzinho, fofura).
+ */
+export function assignSpecialAndBaby(cats: WobbleCatConfig[], goldenIdx?: number, babyIdx?: number): WobbleCatConfig[] {
+  if (cats.length === 0) return cats;
+  const gIdx = goldenIdx !== undefined ? goldenIdx % cats.length : cats.length >= 6 ? 6 : Math.floor(cats.length / 2);
+  let bIdx = babyIdx !== undefined ? babyIdx % cats.length : cats.length >= 10 ? 9 : cats.length - 1;
+  if (cats.length > 1 && bIdx === gIdx) {
+    bIdx = (gIdx + 1) % cats.length;
+  }
+  return cats.map((cat, idx) => ({
+    ...cat,
+    isGolden: idx === gIdx,
+    isBaby: cats.length > 1 ? idx === bIdx : false,
+  }));
+}
+
 export function generateRandomCats(
   count: number,
   mode: AnimalPackMode = 'cats'
@@ -1057,7 +900,10 @@ export function generateRandomCats(
   for (let i = 0; i < count; i++) {
     pets.push(createRandomCat(i, used, mode));
   }
-  return pets;
+  const gIdx = Math.floor(Math.random() * Math.max(1, count));
+  let bIdx = Math.floor(Math.random() * Math.max(1, count));
+  if (count > 1 && bIdx === gIdx) bIdx = (gIdx + 2) % count;
+  return assignSpecialAndBaby(pets, gIdx, bIdx);
 }
 
 export function randomizeCatAnimations(cats: WobbleCatConfig[]): WobbleCatConfig[] {
@@ -1074,160 +920,56 @@ export function createInitialCats(
   const starterCats: Array<Omit<WobbleCatConfig, 'id'>> = [
     { species: 'cat', name: 'Laranjinha', pattern: 'tabby', c1: '#f6a27a', c2: '#f6a27a', tail: '#f6a27a', colorLabel: 'Laranja', accessory: 'none', soloAnim: 'acrobatSpin' },
     { species: 'cat', name: 'Mimi', pattern: 'calico', c1: '#f48fb1', c2: '#a9abb6', tail: '#a9abb6', colorLabel: 'Rosa', accessory: 'bow', soloAnim: 'bounceHop' },
-    { species: 'cat', name: 'Mel', pattern: 'calico', c1: '#9a6248', c2: '#f7d23c', tail: '#f7d23c', colorLabel: 'Caramelo', accessory: 'none', soloAnim: 'peekaboo' },
+    { species: 'cat', name: 'Mel', pattern: 'calico', c1: '#9a6248', c2: '#f7d23c', tail: '#f7d23c', colorLabel: 'Caramelo', accessory: 'bowtie', soloAnim: 'peekaboo' },
     { species: 'cat', name: 'Sombra', pattern: 'tabby', c1: '#8f98ab', c2: '#8f98ab', tail: '#8f98ab', colorLabel: 'Cinza', accessory: 'glasses', soloAnim: 'jellyGroove' },
     { species: 'cat', name: 'Nuvem', pattern: 'plain', c1: '#b9a3f2', c2: '#b9a3f2', tail: '#b9a3f2', colorLabel: 'Lilás', accessory: 'crown', soloAnim: 'rocketHop' },
-    { species: 'cat', name: 'Menta', pattern: 'calico', c1: '#7fd8b6', c2: '#f5a6c6', tail: '#7fd8b6', colorLabel: 'Menta', accessory: 'starClip', soloAnim: 'sideShuffle' },
+    { species: 'cat', name: 'Menta', pattern: 'calico', c1: '#7fd8b6', c2: '#f5a6c6', tail: '#7fd8b6', colorLabel: 'Menta', accessory: 'wings', soloAnim: 'sideShuffle' },
   ];
 
   const starterDogs: Array<Omit<WobbleCatConfig, 'id'>> = [
     { species: 'corgi', name: 'Toby', pattern: 'plain', c1: '#e68436', c2: '#ffffff', tail: '#e68436', colorLabel: 'Corgi Laranja', accessory: 'none', soloAnim: 'bounceHop' },
-    { species: 'pug', name: 'Paçoca', pattern: 'plain', c1: '#dfc092', c2: '#33292a', tail: '#dfc092', colorLabel: 'Bege', accessory: 'none', soloAnim: 'springWobble' },
-    { species: 'husky', name: 'Thor', pattern: 'plain', c1: '#6b7e92', c2: '#ffffff', tail: '#6b7e92', colorLabel: 'Cinza Azulado', accessory: 'none', soloAnim: 'acrobatSpin' },
+    { species: 'pug', name: 'Paçoca', pattern: 'plain', c1: '#dfc092', c2: '#33292a', tail: '#dfc092', colorLabel: 'Bege', accessory: 'bowtie', soloAnim: 'springWobble' },
+    { species: 'husky', name: 'Thor', pattern: 'plain', c1: '#6b7e92', c2: '#ffffff', tail: '#6b7e92', colorLabel: 'Cinza Azulado', accessory: 'scarf', soloAnim: 'acrobatSpin' },
     { species: 'dalmatian', name: 'Pingo', pattern: 'calico', c1: '#2f2936', c2: '#ffffff', tail: '#2f2936', colorLabel: 'Pintado', accessory: 'bow', soloAnim: 'jellyGroove' },
     { species: 'beagle', name: 'Caramelo', pattern: 'plain', c1: '#f1b952', c2: '#a8643a', tail: '#f1b952', colorLabel: 'Caramelo', accessory: 'partyHat', soloAnim: 'rocketHop' },
     { species: 'corgi', name: 'Pipoca', pattern: 'plain', c1: '#f59e0b', c2: '#fff7ed', tail: '#f59e0b', colorLabel: 'Dourado', accessory: 'crown', soloAnim: 'sideShuffle' },
   ];
 
-  const starterChickens: Array<Omit<WobbleCatConfig, 'id'>> = [
-    { species: 'chicken', name: 'Cocoricó', pattern: 'plain', c1: '#ffffff', c2: '#ef4444', tail: '#fef08a', colorLabel: 'Branca', accessory: 'none', soloAnim: 'bounceHop' },
-    { species: 'chicken', name: 'Pipoca', pattern: 'plain', c1: '#f59e0b', c2: '#ef4444', tail: '#d97706', colorLabel: 'Dourada', accessory: 'bow', soloAnim: 'springWobble' },
-    { species: 'chicken', name: 'Carijó', pattern: 'tabby', c1: '#9ca3af', c2: '#ef4444', tail: '#6b7280', colorLabel: 'Carijó', accessory: 'none', soloAnim: 'acrobatSpin' },
-    { species: 'chick', name: 'Piuí', pattern: 'plain', c1: '#fde047', c2: '#f59e0b', tail: '#facc15', colorLabel: 'Amarelinho', accessory: 'crown', soloAnim: 'jellyGroove' },
-    { species: 'chicken', name: 'Canela', pattern: 'calico', c1: '#b46a46', c2: '#ef4444', tail: '#8b4e30', colorLabel: 'Canela', accessory: 'partyHat', soloAnim: 'sideShuffle' },
-    { species: 'chicken', name: 'Zazá', pattern: 'plain', c1: '#f9a8d4', c2: '#ec4899', tail: '#f472b6', colorLabel: 'Rosa', accessory: 'starClip', soloAnim: 'rocketHop' },
+  const starterBrazilian: Array<Omit<WobbleCatConfig, 'id'>> = [
+    { species: 'capybara', name: 'Capi', pattern: 'plain', c1: '#a66b46', c2: '#e6c29f', tail: '#8d5634', colorLabel: 'Caramelo', accessory: 'glasses', soloAnim: 'bounceHop' },
+    { species: 'jaguar', name: 'Juma', pattern: 'plain', c1: '#f59e0b', c2: '#451a03', tail: '#f59e0b', colorLabel: 'Dourada', accessory: 'crown', soloAnim: 'discoSpin' },
+    { species: 'toucan', name: 'Tuco', pattern: 'plain', c1: '#26232b', c2: '#fb923c', tail: '#fde047', colorLabel: 'Preto & Sol', accessory: 'partyHat', soloAnim: 'jellyGroove' },
+    { species: 'blueMacaw', name: 'Blu', pattern: 'plain', c1: '#0284c7', c2: '#fde047', tail: '#0369a1', colorLabel: 'Azul Celeste', accessory: 'bowtie', soloAnim: 'acrobatSpin' },
+    { species: 'alligator', name: 'Cuca', pattern: 'plain', c1: '#22c55e', c2: '#bbf7d0', tail: '#16a34a', colorLabel: 'Verde', accessory: 'none', soloAnim: 'sideShuffle' },
+    { species: 'coati', name: 'Quati', pattern: 'plain', c1: '#9a6248', c2: '#3b2c26', tail: '#9a6248', colorLabel: 'Castanho', accessory: 'scarf', soloAnim: 'trampolineJump' },
+    { species: 'anteater', name: 'Bandeira', pattern: 'plain', c1: '#78685c', c2: '#1f1b24', tail: '#5e5046', colorLabel: 'Cinza & Faixa', accessory: 'none', soloAnim: 'sillyWiggle' },
+    { species: 'sloth', name: 'Soneca', pattern: 'plain', c1: '#a89078', c2: '#f5ebe0', tail: '#8d7560', colorLabel: 'Bege', accessory: 'bow', soloAnim: 'sleepyNod' },
+    { species: 'goldenLionTamarin', name: 'Douradinho', pattern: 'plain', c1: '#f97316', c2: '#fde047', tail: '#ea580c', colorLabel: 'Ouro Vivo', accessory: 'none', soloAnim: 'rocketHop' },
+    { species: 'parrot', name: 'Loro', pattern: 'plain', c1: '#22c55e', c2: '#fde047', tail: '#16a34a', colorLabel: 'Verde Brasil', accessory: 'wings', soloAnim: 'shyPeek' },
+    { species: 'pinkDolphin', name: 'Iara', pattern: 'plain', c1: '#f9a8d4', c2: '#fdf2f8', tail: '#f472b6', colorLabel: 'Rosa Claro', accessory: 'starClip', soloAnim: 'jellyGroove' },
+    { species: 'armadillo', name: 'Tatuzinho', pattern: 'plain', c1: '#a88b73', c2: '#f5e6d3', tail: '#8b6f58', colorLabel: 'Areia', accessory: 'beeAntennae', soloAnim: 'bounceHop' },
   ];
 
-  const starterMice: Array<Omit<WobbleCatConfig, 'id'>> = [
-    { species: 'mouse', name: 'Queijinho', pattern: 'plain', c1: '#9ca3af', c2: '#f9a8d4', tail: '#f9a8d4', colorLabel: 'Cinza', accessory: 'none', soloAnim: 'bounceHop' },
-    { species: 'mouse', name: 'Lili', pattern: 'calico', c1: '#f3f4f6', c2: '#fda4af', tail: '#fda4af', colorLabel: 'Branco', accessory: 'bow', soloAnim: 'springWobble' },
-    { species: 'mouse', name: 'Bigode', pattern: 'plain', c1: '#d9a066', c2: '#fbcfe8', tail: '#f9a8d4', colorLabel: 'Caramelo', accessory: 'glasses', soloAnim: 'acrobatSpin' },
-    { species: 'mouse', name: 'Zuzu', pattern: 'tabby', c1: '#c4b5fd', c2: '#f9a8d4', tail: '#f472b6', colorLabel: 'Lilás', accessory: 'crown', soloAnim: 'jellyGroove' },
-    { species: 'mouse', name: 'Tico', pattern: 'plain', c1: '#93c5fd', c2: '#f9a8d4', tail: '#f9a8d4', colorLabel: 'Azul', accessory: 'partyHat', soloAnim: 'sideShuffle' },
-    { species: 'mouse', name: 'Pipoca', pattern: 'calico', c1: '#f9a8d4', c2: '#fce7f3', tail: '#f472b6', colorLabel: 'Rosa', accessory: 'starClip', soloAnim: 'rocketHop' },
-  ];
-
-  const starterLions: Array<Omit<WobbleCatConfig, 'id'>> = [
-    { species: 'lion', name: 'Simba', pattern: 'plain', c1: '#fbbf24', c2: '#b45309', tail: '#fbbf24', colorLabel: 'Dourado', accessory: 'crown', soloAnim: 'trampolineJump' },
-    { species: 'lion', name: 'Leo', pattern: 'plain', c1: '#fb923c', c2: '#9a3412', tail: '#fb923c', colorLabel: 'Laranja', accessory: 'none', soloAnim: 'discoSpin' },
-    { species: 'lion', name: 'Solzinho', pattern: 'plain', c1: '#fde68a', c2: '#d97706', tail: '#fde68a', colorLabel: 'Creme', accessory: 'glasses', soloAnim: 'acrobatSpin' },
-    { species: 'lion', name: 'Juba', pattern: 'plain', c1: '#f59e0b', c2: '#78350f', tail: '#f59e0b', colorLabel: 'Mel', accessory: 'partyHat', soloAnim: 'sillyWiggle' },
-    { species: 'lion', name: 'Nala', pattern: 'plain', c1: '#f87171', c2: '#be123c', tail: '#f87171', colorLabel: 'Coral', accessory: 'bow', soloAnim: 'shyPeek' },
-    { species: 'lion', name: 'Zimba', pattern: 'plain', c1: '#eab308', c2: '#854d0e', tail: '#eab308', colorLabel: 'Amarelo', accessory: 'starClip', soloAnim: 'rocketHop' },
-  ];
-
-  const starterHippos: Array<Omit<WobbleCatConfig, 'id'>> = [
-    { species: 'hippo', name: 'Bento', pattern: 'plain', c1: '#a78bfa', c2: '#ddd6fe', tail: '#a78bfa', colorLabel: 'Lilás', accessory: 'none', soloAnim: 'bounceHop' },
-    { species: 'hippo', name: 'Bolota', pattern: 'plain', c1: '#94a3b8', c2: '#e2e8f0', tail: '#94a3b8', colorLabel: 'Cinza', accessory: 'bow', soloAnim: 'jellyGroove' },
-    { species: 'hippo', name: 'Pipoca', pattern: 'plain', c1: '#60a5fa', c2: '#dbeafe', tail: '#60a5fa', colorLabel: 'Azul', accessory: 'glasses', soloAnim: 'trampolineJump' },
-    { species: 'hippo', name: 'Jujuba', pattern: 'plain', c1: '#f472b6', c2: '#fce7f3', tail: '#f472b6', colorLabel: 'Rosa', accessory: 'crown', soloAnim: 'discoSpin' },
-    { species: 'hippo', name: 'Balú', pattern: 'plain', c1: '#34d399', c2: '#d1fae5', tail: '#34d399', colorLabel: 'Menta', accessory: 'partyHat', soloAnim: 'sillyWiggle' },
-    { species: 'hippo', name: 'Amora', pattern: 'plain', c1: '#c084fc', c2: '#f3e8ff', tail: '#c084fc', colorLabel: 'Lavanda', accessory: 'starClip', soloAnim: 'shyPeek' },
-  ];
-
-  const starterPeacocks: Array<Omit<WobbleCatConfig, 'id'>> = [
-    { species: 'peacock', name: 'Real', pattern: 'plain', c1: '#0284c7', c2: '#22d3ee', tail: '#10b981', colorLabel: 'Azul Real', accessory: 'crown', soloAnim: 'discoSpin' },
-    { species: 'peacock', name: 'Esmeralda', pattern: 'plain', c1: '#0d9488', c2: '#fde047', tail: '#22c55e', colorLabel: 'Esmeralda', accessory: 'none', soloAnim: 'bounceHop' },
-    { species: 'peacock', name: 'Violeta', pattern: 'plain', c1: '#7c3aed', c2: '#f472b6', tail: '#38bdf8', colorLabel: 'Violeta', accessory: 'bow', soloAnim: 'jellyGroove' },
-    { species: 'peacock', name: 'Safira', pattern: 'plain', c1: '#2563eb', c2: '#a3e635', tail: '#14b8a6', colorLabel: 'Safira', accessory: 'glasses', soloAnim: 'trampolineJump' },
-    { species: 'peacock', name: 'Cristal', pattern: 'plain', c1: '#ec4899', c2: '#fde047', tail: '#a855f7', colorLabel: 'Rosa Real', accessory: 'starClip', soloAnim: 'acrobatSpin' },
-    { species: 'peacock', name: 'Aurora', pattern: 'plain', c1: '#f8fafc', c2: '#93c5fd', tail: '#bae6fd', colorLabel: 'Branco', accessory: 'partyHat', soloAnim: 'sillyWiggle' },
-  ];
-
-  const starterBees: Array<Omit<WobbleCatConfig, 'id'>> = [
-    { species: 'bee', name: 'Mel', pattern: 'plain', c1: '#fbbf24', c2: '#3b3340', tail: '#bae6fd', colorLabel: 'Mel', accessory: 'none', soloAnim: 'bounceHop' },
-    { species: 'bee', name: 'Zuzu', pattern: 'plain', c1: '#fde047', c2: '#78350f', tail: '#e0f2fe', colorLabel: 'Amarela', accessory: 'bow', soloAnim: 'jellyGroove' },
-    { species: 'bee', name: 'Jasmim', pattern: 'plain', c1: '#fb923c', c2: '#431407', tail: '#fed7aa', colorLabel: 'Laranja', accessory: 'crown', soloAnim: 'trampolineJump' },
-    { species: 'bee', name: 'Florzinha', pattern: 'plain', c1: '#f472b6', c2: '#500724', tail: '#fce7f3', colorLabel: 'Rosa', accessory: 'starClip', soloAnim: 'discoSpin' },
-    { species: 'bee', name: 'Pólen', pattern: 'plain', c1: '#a78bfa', c2: '#3b0764', tail: '#ede9fe', colorLabel: 'Lilás', accessory: 'glasses', soloAnim: 'sillyWiggle' },
-    { species: 'bee', name: 'Néctar', pattern: 'plain', c1: '#34d399', c2: '#064e3b', tail: '#d1fae5', colorLabel: 'Menta', accessory: 'partyHat', soloAnim: 'shyPeek' },
-  ];
-
-  const starterChameleons: Array<Omit<WobbleCatConfig, 'id'>> = [
-    { species: 'chameleon', name: 'Arco', pattern: 'tabby', c1: '#22c55e', c2: '#fde047', tail: '#16a34a', colorLabel: 'Verde Limão', accessory: 'none', soloAnim: 'bounceHop' },
-    { species: 'chameleon', name: 'Turquesa', pattern: 'calico', c1: '#06b6d4', c2: '#f472b6', tail: '#0891b2', colorLabel: 'Turquesa', accessory: 'bow', soloAnim: 'jellyGroove' },
-    { species: 'chameleon', name: 'Íris', pattern: 'plain', c1: '#a855f7', c2: '#a3e635', tail: '#9333ea', colorLabel: 'Violeta', accessory: 'crown', soloAnim: 'discoSpin' },
-    { species: 'chameleon', name: 'Léo', pattern: 'tabby', c1: '#f97316', c2: '#38bdf8', tail: '#ea580c', colorLabel: 'Laranja', accessory: 'glasses', soloAnim: 'trampolineJump' },
-    { species: 'chameleon', name: 'Folhinha', pattern: 'calico', c1: '#ec4899', c2: '#fde047', tail: '#db2777', colorLabel: 'Rosa', accessory: 'starClip', soloAnim: 'sillyWiggle' },
-    { species: 'chameleon', name: 'Kiko', pattern: 'plain', c1: '#3b82f6', c2: '#34d399', tail: '#2563eb', colorLabel: 'Azul', accessory: 'partyHat', soloAnim: 'shyPeek' },
-  ];
-
-  const starterGiraffes: Array<Omit<WobbleCatConfig, 'id'>> = [
-    { species: 'giraffe', name: 'Gigi', pattern: 'plain', c1: '#fbbf24', c2: '#92400e', tail: '#fbbf24', colorLabel: 'Dourada', accessory: 'none', soloAnim: 'bounceHop' },
-    { species: 'giraffe', name: 'Mel', pattern: 'plain', c1: '#fde047', c2: '#b45309', tail: '#fde047', colorLabel: 'Amarela', accessory: 'bow', soloAnim: 'jellyGroove' },
-    { species: 'giraffe', name: 'Pintinha', pattern: 'plain', c1: '#fdba74', c2: '#9a3412', tail: '#fdba74', colorLabel: 'Caramelo', accessory: 'crown', soloAnim: 'trampolineJump' },
-    { species: 'giraffe', name: 'Amora', pattern: 'plain', c1: '#f9a8d4', c2: '#be185d', tail: '#f9a8d4', colorLabel: 'Rosa', accessory: 'starClip', soloAnim: 'discoSpin' },
-    { species: 'giraffe', name: 'Nuvem', pattern: 'plain', c1: '#7dd3fc', c2: '#0369a1', tail: '#7dd3fc', colorLabel: 'Azul Céu', accessory: 'glasses', soloAnim: 'sillyWiggle' },
-    { species: 'giraffe', name: 'Sol', pattern: 'plain', c1: '#a7f3d0', c2: '#047857', tail: '#a7f3d0', colorLabel: 'Menta', accessory: 'partyHat', soloAnim: 'shyPeek' },
-  ];
-
-  const starterManedWolves: Array<Omit<WobbleCatConfig, 'id'>> = [
-    { species: 'manedWolf', name: 'Guará', pattern: 'plain', c1: '#ea580c', c2: '#292129', tail: '#ea580c', colorLabel: 'Ruivo', accessory: 'none', soloAnim: 'bounceHop' },
-    { species: 'manedWolf', name: 'Cerrado', pattern: 'plain', c1: '#f97316', c2: '#3b2f35', tail: '#f97316', colorLabel: 'Laranja', accessory: 'glasses', soloAnim: 'sideShuffle' },
-    { species: 'manedWolf', name: 'Canela', pattern: 'plain', c1: '#d97706', c2: '#2b2129', tail: '#d97706', colorLabel: 'Caramelo', accessory: 'crown', soloAnim: 'trampolineJump' },
-    { species: 'manedWolf', name: 'Pampa', pattern: 'plain', c1: '#fbbf24', c2: '#451a03', tail: '#fbbf24', colorLabel: 'Dourado', accessory: 'starClip', soloAnim: 'discoSpin' },
-    { species: 'manedWolf', name: 'Fogo', pattern: 'plain', c1: '#fb7185', c2: '#4c1d3d', tail: '#fb7185', colorLabel: 'Coral', accessory: 'bow', soloAnim: 'jellyGroove' },
-    { species: 'manedWolf', name: 'Trovão', pattern: 'plain', c1: '#a855f7', c2: '#2e1065', tail: '#a855f7', colorLabel: 'Violeta', accessory: 'partyHat', soloAnim: 'sillyWiggle' },
-  ];
-
-  const starterButterflies: Array<Omit<WobbleCatConfig, 'id'>> = [
-    { species: 'butterfly', name: 'Borboletinha', pattern: 'plain', c1: '#fb923c', c2: '#fef08a', tail: '#f97316', colorLabel: 'Laranja', accessory: 'none', soloAnim: 'bounceHop' },
-    { species: 'butterfly', name: 'Celeste', pattern: 'calico', c1: '#38bdf8', c2: '#e0f2fe', tail: '#2563eb', colorLabel: 'Azul Morpho', accessory: 'bow', soloAnim: 'jellyGroove' },
-    { species: 'butterfly', name: 'Bella', pattern: 'plain', c1: '#f472b6', c2: '#fde047', tail: '#ec4899', colorLabel: 'Rosa', accessory: 'crown', soloAnim: 'discoSpin' },
-    { species: 'butterfly', name: 'Violeta', pattern: 'tabby', c1: '#a855f7', c2: '#f9a8d4', tail: '#7c3aed', colorLabel: 'Violeta', accessory: 'starClip', soloAnim: 'trampolineJump' },
-    { species: 'butterfly', name: 'Aurora', pattern: 'calico', c1: '#fde047', c2: '#fb7185', tail: '#f59e0b', colorLabel: 'Amarela', accessory: 'glasses', soloAnim: 'sillyWiggle' },
-    { species: 'butterfly', name: 'Brisa', pattern: 'plain', c1: '#34d399', c2: '#fef08a', tail: '#10b981', colorLabel: 'Menta', accessory: 'partyHat', soloAnim: 'shyPeek' },
-  ];
-
-  const starter =
-    mode === 'dogs'
-      ? starterDogs
-      : mode === 'chickens'
-        ? starterChickens
-        : mode === 'mice'
-          ? starterMice
-          : mode === 'lions'
-            ? starterLions
-            : mode === 'hippos'
-              ? starterHippos
-              : mode === 'peacocks'
-                ? starterPeacocks
-                : mode === 'bees'
-                  ? starterBees
-                  : mode === 'chameleons'
-                    ? starterChameleons
-                    : mode === 'giraffes'
-                      ? starterGiraffes
-                      : mode === 'manedWolves'
-                        ? starterManedWolves
-                        : mode === 'butterflies'
-                          ? starterButterflies
-                          : mode === 'mixed'
-                            ? [
-                                starterCats[0],
-                                starterDogs[0],
-                                starterChickens[0],
-                                starterMice[0],
-                                starterLions[0],
-                                starterHippos[0],
-                                starterPeacocks[0],
-                                starterBees[0],
-                                starterChameleons[0],
-                                starterGiraffes[0],
-                                starterManedWolves[0],
-                                starterButterflies[0],
-                              ]
-                            : starterCats;
-
-  const result: WobbleCatConfig[] = [];
   const used = new Set<string>();
+  const result: WobbleCatConfig[] = [];
+
+  const presetList =
+    mode === 'cats'
+      ? starterCats
+      : mode === 'dogs'
+        ? starterDogs
+        : mode === 'brazilian'
+          ? starterBrazilian
+          : null;
+
   for (let i = 0; i < count; i++) {
-    if (i < starter.length) {
-      used.add(starter[i].name);
-      result.push({ ...starter[i], id: `pet-${uid()}` });
+    if (presetList && i < presetList.length) {
+      used.add(presetList[i].name);
+      result.push({ ...presetList[i], id: `pet-${uid()}` });
     } else {
       result.push(createRandomCat(i, used, mode));
     }
   }
-  return result;
+
+  return assignSpecialAndBaby(result);
 }

@@ -2,24 +2,15 @@ import { Pause, Play, RotateCcw, Sparkles, Volume2, VolumeX } from 'lucide-react
 import React, { useEffect, useRef, useState } from 'react';
 import { PreviewAudioController } from '../engine/audioSynth';
 import {
-  isBeeSpecies,
-  isButterflySpecies,
-  isChameleonSpecies,
-  isChickenSpecies,
-  isDogSpecies,
   isGiraffeSpecies,
-  isHippoSpecies,
-  isLionSpecies,
   isManedWolfSpecies,
-  isMouseSpecies,
-  isPeacockSpecies,
 } from '../engine/catGenerator';
 import {
   computeStageLayout,
   PokeImpulse,
   renderVideoFrame,
 } from '../engine/canvasRenderer';
-import { VideoConfig } from '../types/studio';
+import { AnimalPackMode, VideoConfig } from '../types/studio';
 
 interface VideoStageProps {
   config: VideoConfig;
@@ -32,6 +23,45 @@ function formatTimecode(sec: number): string {
   const ss = String(s % 60).padStart(2, '0');
   return `${mm}:${ss}`;
 }
+
+const MODE_SOUND_KIND: Partial<Record<AnimalPackMode, string>> = {
+  dogs: 'dog',
+  chickens: 'chicken',
+  mice: 'mouse',
+  lions: 'lion',
+  hippos: 'hippo',
+  peacocks: 'peacock',
+  bees: 'bee',
+  chameleons: 'chameleon',
+  giraffes: 'giraffe',
+  manedWolves: 'manedWolf',
+  butterflies: 'butterfly',
+  brazilian: 'toucan',
+  capybaras: 'capybara',
+  jaguars: 'jaguar',
+  toucans: 'toucan',
+  blueMacaws: 'blueMacaw',
+  alligators: 'alligator',
+  coatis: 'coati',
+  anteaters: 'anteater',
+  sloths: 'sloth',
+  tamarins: 'goldenLionTamarin',
+  parrots: 'parrot',
+  pinkDolphins: 'pinkDolphin',
+  armadillos: 'armadillo',
+  elephants: 'elephant',
+  penguins: 'penguin',
+  polarBears: 'polarBear',
+  zebras: 'zebra',
+  monkeys: 'monkey',
+  bunnies: 'bunny',
+  piggies: 'piggy',
+  cows: 'cow',
+  sheep: 'sheep',
+  foxes: 'fox',
+  owls: 'owl',
+  turtles: 'turtle',
+};
 
 export function VideoStage({ config, onSelectCat }: VideoStageProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -68,11 +98,17 @@ export function VideoStage({ config, onSelectCat }: VideoStageProps) {
     }
   }, [isPlaying, isMuted, config.musicStyle, config.durationSec, config.catCount, config.animSpeed, config.animalMode]);
 
-  // Restart to 0s when toggling 3D intro, hero cat, or selecting Maquete Abrigo Pet
+  // Restart to 0s when toggling 3D intro, hero cat, jumping entrance, finale, or scenario
   useEffect(() => {
     timeRef.current = 0;
     setCurrentTime(0);
-  }, [config.enable3DIntro, config.introHeroIndex, config.scenario]);
+  }, [
+    config.enable3DIntro,
+    config.jumpingEntrance,
+    config.finaleSequence,
+    config.introHeroIndex,
+    config.scenario,
+  ]);
 
   // Animation render loop
   useEffect(() => {
@@ -155,30 +191,14 @@ export function VideoStage({ config, onSelectCat }: VideoStageProps) {
         dir,
         power: 1.15,
       };
-      const pokeKind = isButterflySpecies(cat.species)
-        ? 'butterfly'
-        : isManedWolfSpecies(cat.species)
-          ? 'manedWolf'
-          : isGiraffeSpecies(cat.species)
-            ? 'giraffe'
-            : isChameleonSpecies(cat.species)
-              ? 'chameleon'
-              : isBeeSpecies(cat.species)
-                ? 'bee'
-                : isPeacockSpecies(cat.species)
-                  ? 'peacock'
-                  : isHippoSpecies(cat.species)
-                    ? 'hippo'
-                    : isLionSpecies(cat.species)
-                      ? 'lion'
-                      : isMouseSpecies(cat.species)
-                        ? 'mouse'
-                        : isChickenSpecies(cat.species)
-                          ? 'chicken'
-                          : isDogSpecies(cat.species)
-                            ? 'dog'
-                            : 'cat';
-      audioRef.current?.playPokeMeow(pokeKind);
+      const sp = cat.species ?? 'cat';
+      const pokeKind =
+        sp === 'corgi' || sp === 'pug' || sp === 'husky' || sp === 'dalmatian' || sp === 'beagle'
+          ? 'dog'
+          : sp === 'chick'
+            ? 'chicken'
+            : sp;
+      audioRef.current?.playPokeMeow(pokeKind, cat.isBaby ? 1.32 : 1);
       onSelectCat?.(bestIdx);
     }
   };
@@ -192,30 +212,7 @@ export function VideoStage({ config, onSelectCat }: VideoStageProps) {
         power: 1.1,
       };
     });
-    const bulkKind =
-      config.animalMode === 'butterflies'
-        ? 'butterfly'
-        : config.animalMode === 'manedWolves'
-          ? 'manedWolf'
-          : config.animalMode === 'giraffes'
-            ? 'giraffe'
-            : config.animalMode === 'chameleons'
-              ? 'chameleon'
-              : config.animalMode === 'bees'
-                ? 'bee'
-                : config.animalMode === 'peacocks'
-                  ? 'peacock'
-                  : config.animalMode === 'hippos'
-                    ? 'hippo'
-                    : config.animalMode === 'lions'
-                      ? 'lion'
-                      : config.animalMode === 'mice'
-                        ? 'mouse'
-                        : config.animalMode === 'chickens'
-                          ? 'chicken'
-                          : config.animalMode === 'dogs'
-                            ? 'dog'
-                            : 'cat';
+    const bulkKind = MODE_SOUND_KIND[config.animalMode] ?? 'cat';
     audioRef.current?.playPokeMeow(bulkKind);
   };
 

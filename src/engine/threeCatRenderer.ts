@@ -158,20 +158,88 @@ function build3DAccessory(
     pom.position.set(0, 1.5 + yLift, 0.03);
     g.add(pom);
   } else if (accessory === 'bow') {
-    const mat = new THREE.MeshLambertMaterial({ color: 0xff4d88 });
-    const xShift = isGiraffe ? -0.1 : 0;
-    const left = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 12), mat);
-    left.scale.set(1.2, 0.85, 0.55);
-    left.position.set(0.36 + xShift, 1.18 + yLift, 0.04);
-    const right = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 12), mat);
-    right.scale.set(1.2, 0.85, 0.55);
-    right.position.set(0.56 + xShift, 1.14 + yLift, 0.04);
+    // Laço gigante!
+    const mat = new THREE.MeshLambertMaterial({ color: 0xff3d7f });
+    const xShift = isGiraffe ? -0.06 : 0;
+    const left = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 12), mat);
+    left.scale.set(1.3, 0.92, 0.58);
+    left.position.set(0.32 + xShift, 1.2 + yLift, 0.05);
+    const right = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 12), mat);
+    right.scale.set(1.3, 0.92, 0.58);
+    right.position.set(0.58 + xShift, 1.15 + yLift, 0.05);
     const center = new THREE.Mesh(
-      new THREE.SphereGeometry(0.055, 12, 12),
+      new THREE.SphereGeometry(0.075, 12, 12),
       new THREE.MeshLambertMaterial({ color: 0xffd166 })
     );
-    center.position.set(0.46 + xShift, 1.16 + yLift, 0.06);
+    center.position.set(0.45 + xShift, 1.17 + yLift, 0.08);
     g.add(left, right, center);
+  } else if (accessory === 'bowtie') {
+    const mat = new THREE.MeshLambertMaterial({ color: 0x3b82f6 });
+    const yPos = isGiraffe ? 0.56 : 0.1;
+    const left = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.22, 4), mat);
+    left.rotation.z = -Math.PI / 2;
+    left.position.set(-0.14, yPos, 0.12);
+    const right = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.22, 4), mat);
+    right.rotation.z = Math.PI / 2;
+    right.position.set(0.14, yPos, 0.12);
+    const knot = new THREE.Mesh(
+      new THREE.SphereGeometry(0.065, 12, 12),
+      new THREE.MeshLambertMaterial({ color: 0xfde047 })
+    );
+    knot.position.set(0, yPos, 0.15);
+    g.add(left, right, knot);
+  } else if (accessory === 'scarf') {
+    const redMat = new THREE.MeshLambertMaterial({ color: 0xef4444 });
+    const stripeMat = new THREE.MeshLambertMaterial({ color: 0xfde047 });
+    const yPos = isGiraffe ? 0.52 : 0.06;
+    const wrap = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.1, 10, 24), redMat);
+    wrap.rotation.x = Math.PI / 2;
+    wrap.scale.set(1.1, 0.52, 1);
+    wrap.position.set(0, yPos, 0.04);
+    const tail = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.34, 0.08), redMat);
+    tail.position.set(0.24, yPos - 0.18, 0.14);
+    tail.rotation.z = 0.15;
+    const band = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.07, 0.09), stripeMat);
+    band.position.set(0.25, yPos - 0.24, 0.14);
+    band.rotation.z = 0.15;
+    g.add(wrap, tail, band);
+  } else if (accessory === 'santaHat') {
+    const redMat = new THREE.MeshLambertMaterial({ color: 0xdc2626 });
+    const whiteMat = new THREE.MeshLambertMaterial({ color: 0xffffff });
+    const brim = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.08, 10, 20), whiteMat);
+    brim.rotation.x = Math.PI / 2;
+    brim.position.set(0, 1.07 + yLift, 0.04);
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.44, 18), redMat);
+    cone.position.set(0.06, 1.28 + yLift, 0.04);
+    cone.rotation.z = -0.24;
+    const pom = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 12), whiteMat);
+    pom.position.set(0.18, 1.48 + yLift, 0.04);
+    g.add(brim, cone, pom);
+  } else if (accessory === 'beeAntennae') {
+    const stemMat = new THREE.MeshLambertMaterial({ color: 0x2b2330 });
+    const tipMat = new THREE.MeshPhongMaterial({ color: 0xfacc15, shininess: 40 });
+    for (const dir of [-1, 1]) {
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.32, 8), stemMat);
+      stem.position.set(dir * 0.2, 1.2 + yLift, 0.04);
+      stem.rotation.z = -dir * 0.35;
+      const tip = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 12), tipMat);
+      tip.position.set(dir * 0.27, 1.35 + yLift, 0.04);
+      g.add(stem, tip);
+    }
+  } else if (accessory === 'wings') {
+    const wingMat = new THREE.MeshPhongMaterial({
+      color: 0xe0f2fe,
+      emissive: 0xbae6fd,
+      emissiveIntensity: 0.25,
+      shininess: 60,
+    });
+    for (const dir of [-1, 1]) {
+      const wing = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 12), wingMat);
+      wing.scale.set(1.2, 0.72, 0.2);
+      wing.position.set(dir * 0.72, 0.56, -0.25);
+      wing.rotation.z = dir * 0.35;
+      g.add(wing);
+    }
   } else if (accessory === 'starClip') {
     const star = new THREE.Mesh(
       new THREE.OctahedronGeometry(0.11, 0),
@@ -333,7 +401,15 @@ class ThreeCatEngine {
   private getOrBuildCat(cat: WobbleCatConfig): CachedCatModel | null {
     if (!this.stage) return null;
     const species = cat.species ?? 'cat';
-    const key = JSON.stringify([species, cat.pattern, cat.c1, cat.c2, cat.tail, cat.accessory]);
+    const key = JSON.stringify([
+      species,
+      cat.pattern,
+      cat.c1,
+      cat.c2,
+      cat.tail,
+      cat.accessory,
+      Boolean(cat.isGolden),
+    ]);
 
     for (const [k, v] of this.cache.entries()) {
       v.group.visible = k === key;
@@ -378,10 +454,10 @@ class ThreeCatEngine {
 
     if (isManedWolf) {
       const upperLegMat = new THREE.MeshLambertMaterial({
-        color: new THREE.Color(cat.c1 || '#ea580c'),
+        color: new THREE.Color(cat.isGolden ? '#fbbf24' : cat.c1 || '#ea580c'),
       });
       const lowerLegMat = new THREE.MeshLambertMaterial({
-        color: new THREE.Color(cat.c2 || '#292129'),
+        color: new THREE.Color(cat.isGolden ? '#92400e' : cat.c2 || '#292129'),
       });
       const upperGeo = new THREE.BoxGeometry(0.115, 0.22, 0.115);
       const lowerGeo = new THREE.BoxGeometry(0.1, 0.5, 0.1);

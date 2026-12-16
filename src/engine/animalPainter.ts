@@ -1,4 +1,14 @@
 import { AnimalSpecies, WobbleCatConfig } from '../types/studio';
+import {
+  drawNewAnimalFaceDetails,
+  getNewAnimalShapeSpec,
+  paintNewAnimalBoxFace,
+  paintNewAnimalTailInsideClip,
+  traceNewAnimalHeadBasePath,
+  traceNewAnimalLeftEarPath,
+  traceNewAnimalRightEarPath,
+  traceNewAnimalTailPath,
+} from './newAnimalsPainter';
 
 export const INK = '#3b3340';
 
@@ -120,6 +130,17 @@ const TAIL_PATHS: Record<TailShapeKind, string> = {
 };
 
 export function getAnimalShapeSpec(species: AnimalSpecies = 'cat'): AnimalShapeSpec {
+  const newSpec = getNewAnimalShapeSpec(species);
+  if (newSpec) {
+    return {
+      headShape: 'cat',
+      tailShape: 'catTail',
+      headSvgPath: newSpec.headSvgPath,
+      tailSvgPath: newSpec.tailSvgPath,
+      headVb: newSpec.headVb,
+      tailVb: newSpec.tailVb,
+    };
+  }
   if (species === 'chicken') {
     return {
       headShape: 'chickenComb',
@@ -302,6 +323,7 @@ export function traceRoundedRect(
 }
 
 export function traceTailPath(ctx: CanvasRenderingContext2D, species: AnimalSpecies = 'cat') {
+  if (traceNewAnimalTailPath(ctx, species)) return;
   const { tailShape } = getAnimalShapeSpec(species);
   ctx.beginPath();
   if (tailShape === 'puffTail') {
@@ -416,6 +438,7 @@ export function traceTailPath(ctx: CanvasRenderingContext2D, species: AnimalSpec
 }
 
 export function traceHeadBasePath(ctx: CanvasRenderingContext2D, species: AnimalSpecies = 'cat') {
+  if (traceNewAnimalHeadBasePath(ctx, species)) return;
   ctx.beginPath();
   if (species === 'cat') {
     ctx.moveTo(40, 150);
@@ -551,6 +574,7 @@ export function traceHeadBasePath(ctx: CanvasRenderingContext2D, species: Animal
 }
 
 export function traceLeftEarPath(ctx: CanvasRenderingContext2D, species: AnimalSpecies = 'cat') {
+  if (traceNewAnimalLeftEarPath(ctx, species)) return;
   ctx.beginPath();
   if (species === 'mouse') {
     // Big round cute mouse ear (left)
@@ -649,6 +673,7 @@ export function traceLeftEarPath(ctx: CanvasRenderingContext2D, species: AnimalS
 }
 
 export function traceRightEarPath(ctx: CanvasRenderingContext2D, species: AnimalSpecies = 'cat') {
+  if (traceNewAnimalRightEarPath(ctx, species)) return;
   ctx.beginPath();
   if (species === 'mouse') {
     // Big round cute mouse ear (right)
@@ -734,8 +759,12 @@ function traceCombinedHeadClip(ctx: CanvasRenderingContext2D, species: AnimalSpe
 
 export function paintAnimalTailInsideClip(
   ctx: CanvasRenderingContext2D,
-  cfg: WobbleCatConfig
+  rawCfg: WobbleCatConfig
 ) {
+  if (paintNewAnimalTailInsideClip(ctx, rawCfg)) return;
+  const cfg = rawCfg.isGolden
+    ? { ...rawCfg, c1: '#fbbf24', c2: '#b45309', tail: '#f59e0b' }
+    : rawCfg;
   const species = cfg.species ?? 'cat';
   const p = cfg.pattern;
 
@@ -1068,9 +1097,13 @@ export function paintAnimalTailInsideClip(
 
 export function paintAnimalBoxFace(
   ctx: CanvasRenderingContext2D,
-  cfg: WobbleCatConfig,
+  rawCfg: WobbleCatConfig,
   opacity = 1
 ) {
+  if (paintNewAnimalBoxFace(ctx, rawCfg, opacity)) return;
+  const cfg = rawCfg.isGolden
+    ? { ...rawCfg, c1: '#fbbf24', c2: '#b45309', tail: '#f59e0b' }
+    : rawCfg;
   const species = cfg.species ?? 'cat';
   const p = cfg.pattern;
 
@@ -1451,10 +1484,26 @@ export function paintAnimalBoxFace(
 
 export function drawAnimalFaceDetails(
   ctx: CanvasRenderingContext2D,
-  cfg: WobbleCatConfig,
+  rawCfg: WobbleCatConfig,
   opacity: number,
   blink: boolean
 ) {
+  if (
+    drawNewAnimalFaceDetails(
+      ctx,
+      rawCfg,
+      opacity,
+      blink,
+      traceHeadBasePath,
+      traceLeftEarPath,
+      traceRightEarPath
+    )
+  ) {
+    return;
+  }
+  const cfg = rawCfg.isGolden
+    ? { ...rawCfg, c1: '#fbbf24', c2: '#b45309', tail: '#f59e0b' }
+    : rawCfg;
   const species = cfg.species ?? 'cat';
   const p = cfg.pattern;
   const c1 = cfg.c1;
@@ -2909,8 +2958,8 @@ export function drawManedWolfLegs(
   opacity: number,
   mysterySilhouette = false
 ) {
-  const c1 = cfg.c1 || '#ea580c';
-  const c2 = cfg.c2 || '#292129';
+  const c1 = cfg.isGolden ? '#fbbf24' : cfg.c1 || '#ea580c';
+  const c2 = cfg.isGolden ? '#92400e' : cfg.c2 || '#292129';
 
   const legs: Array<{ x: number; y: number; w: number; h: number; back: boolean }> = [
     { x: 85, y: 146, w: 10, h: 70, back: true },
@@ -2992,22 +3041,50 @@ export function drawGlassesAccessory(
   } else if (species === 'manedWolf') {
     ctx.translate(0, -55);
   }
-  ctx.strokeStyle = '#2b2330';
+  // Cool kids sunglasses ("Óculos de sol")
+  ctx.strokeStyle = '#1f1924';
   ctx.lineWidth = 3.2;
-  ctx.fillStyle = 'rgba(125, 211, 252, 0.25)';
+  ctx.fillStyle = 'rgba(28, 22, 36, 0.88)';
+
+  // Temple arms
   ctx.beginPath();
-  ctx.arc(92, 151, 16, 0, Math.PI * 2);
+  ctx.moveTo(64, 147);
+  ctx.lineTo(75, 149);
+  ctx.moveTo(165, 149);
+  ctx.lineTo(176, 147);
+  ctx.stroke();
+
+  // Left dark lens + colorful coral rim
+  ctx.beginPath();
+  ctx.roundRect(74, 136, 36, 26, 9);
+  ctx.fill();
+  ctx.strokeStyle = '#f0527f';
+  ctx.lineWidth = 3.2;
+  ctx.stroke();
+
+  // Right dark lens
+  ctx.beginPath();
+  ctx.roundRect(130, 136, 36, 26, 9);
   ctx.fill();
   ctx.stroke();
 
+  // Glossy white sunglass reflections
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+  ctx.lineWidth = 2.6;
+  ctx.lineCap = 'round';
   ctx.beginPath();
-  ctx.arc(148, 151, 16, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.moveTo(81, 143);
+  ctx.lineTo(90, 155);
+  ctx.moveTo(137, 143);
+  ctx.lineTo(146, 155);
   ctx.stroke();
 
+  // Bridge
+  ctx.strokeStyle = '#f0527f';
+  ctx.lineWidth = 3.4;
   ctx.beginPath();
-  ctx.moveTo(108, 150);
-  ctx.quadraticCurveTo(120, 145, 132, 150);
+  ctx.moveTo(110, 147);
+  ctx.quadraticCurveTo(120, 142, 130, 147);
   ctx.stroke();
   ctx.restore();
 }

@@ -1,4 +1,4 @@
-import { MusicStyle, VideoConfig } from '../types/studio';
+import { AnimalPackMode, getMusicBeatSec, MusicStyle, VideoConfig } from '../types/studio';
 
 const SAMPLE_RATE = 44100;
 
@@ -372,6 +372,311 @@ function scheduleButterflySound(
   });
 }
 
+function scheduleElephantTrumpet(
+  ctx: BaseAudioContext,
+  dest: AudioNode,
+  startTime: number,
+  pitchScale = 1
+) {
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'sawtooth';
+  const f = ctx.createBiquadFilter();
+  f.type = 'lowpass';
+  f.frequency.setValueAtTime(1100, startTime);
+  osc.frequency.setValueAtTime(220 * pitchScale, startTime);
+  osc.frequency.exponentialRampToValueAtTime(520 * pitchScale, startTime + 0.14);
+  osc.frequency.exponentialRampToValueAtTime(340 * pitchScale, startTime + 0.36);
+
+  gain.gain.setValueAtTime(0.0001, startTime);
+  gain.gain.linearRampToValueAtTime(0.14, startTime + 0.04);
+  gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.38);
+  osc.connect(f);
+  f.connect(gain);
+  gain.connect(dest);
+  osc.start(startTime);
+  osc.stop(startTime + 0.4);
+}
+
+function scheduleCowMoo(ctx: BaseAudioContext, dest: AudioNode, startTime: number, pitchScale = 1) {
+  const osc = ctx.createOscillator();
+  const f = ctx.createBiquadFilter();
+  const gain = ctx.createGain();
+  osc.type = 'sawtooth';
+  osc.frequency.setValueAtTime(140 * pitchScale, startTime);
+  osc.frequency.linearRampToValueAtTime(175 * pitchScale, startTime + 0.16);
+  osc.frequency.linearRampToValueAtTime(132 * pitchScale, startTime + 0.44);
+  f.type = 'lowpass';
+  f.frequency.setValueAtTime(480, startTime);
+  gain.gain.setValueAtTime(0.0001, startTime);
+  gain.gain.linearRampToValueAtTime(0.15, startTime + 0.06);
+  gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.46);
+  osc.connect(f);
+  f.connect(gain);
+  gain.connect(dest);
+  osc.start(startTime);
+  osc.stop(startTime + 0.48);
+}
+
+function schedulePigOink(ctx: BaseAudioContext, dest: AudioNode, startTime: number, pitchScale = 1) {
+  for (const offset of [0, 0.13]) {
+    const t0 = startTime + offset;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(190 * pitchScale, t0);
+    osc.frequency.exponentialRampToValueAtTime(310 * pitchScale, t0 + 0.06);
+    osc.frequency.exponentialRampToValueAtTime(170 * pitchScale, t0 + 0.11);
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.linearRampToValueAtTime(0.16, t0 + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.11);
+    osc.connect(gain);
+    gain.connect(dest);
+    osc.start(t0);
+    osc.stop(t0 + 0.12);
+  }
+}
+
+function scheduleSheepBaa(ctx: BaseAudioContext, dest: AudioNode, startTime: number, pitchScale = 1) {
+  const osc = ctx.createOscillator();
+  const lfo = ctx.createOscillator();
+  const lfoGain = ctx.createGain();
+  const gain = ctx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(290 * pitchScale, startTime);
+  lfo.frequency.setValueAtTime(16, startTime);
+  lfoGain.gain.setValueAtTime(18, startTime);
+  lfo.connect(lfoGain);
+  lfoGain.connect(osc.frequency);
+  gain.gain.setValueAtTime(0.0001, startTime);
+  gain.gain.linearRampToValueAtTime(0.15, startTime + 0.03);
+  gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.34);
+  osc.connect(gain);
+  gain.connect(dest);
+  osc.start(startTime);
+  lfo.start(startTime);
+  osc.stop(startTime + 0.36);
+  lfo.stop(startTime + 0.36);
+}
+
+function scheduleOwlHoot(ctx: BaseAudioContext, dest: AudioNode, startTime: number, pitchScale = 1) {
+  scheduleNote(ctx, dest, 440 * pitchScale, startTime, 0.12, 0.14, 'sine');
+  scheduleNote(ctx, dest, 370 * pitchScale, startTime + 0.16, 0.24, 0.15, 'sine');
+}
+
+function scheduleTropicalBird(ctx: BaseAudioContext, dest: AudioNode, startTime: number, pitchScale = 1) {
+  for (const [offset, f1, f2] of [
+    [0, 620, 1120],
+    [0.14, 740, 1280],
+  ] as const) {
+    const t0 = startTime + offset;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(f1 * pitchScale, t0);
+    osc.frequency.exponentialRampToValueAtTime(f2 * pitchScale, t0 + 0.05);
+    osc.frequency.exponentialRampToValueAtTime(f1 * 0.85 * pitchScale, t0 + 0.12);
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.linearRampToValueAtTime(0.15, t0 + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.13);
+    osc.connect(gain);
+    gain.connect(dest);
+    osc.start(t0);
+    osc.stop(t0 + 0.14);
+  }
+}
+
+function scheduleMonkeyChatter(ctx: BaseAudioContext, dest: AudioNode, startTime: number, pitchScale = 1) {
+  for (const offset of [0, 0.09, 0.18]) {
+    const t0 = startTime + offset;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(520 * pitchScale, t0);
+    osc.frequency.exponentialRampToValueAtTime(980 * pitchScale, t0 + 0.045);
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.linearRampToValueAtTime(0.14, t0 + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.075);
+    osc.connect(gain);
+    gain.connect(dest);
+    osc.start(t0);
+    osc.stop(t0 + 0.08);
+  }
+}
+
+function scheduleWaterBubble(ctx: BaseAudioContext, dest: AudioNode, startTime: number, pitchScale = 1) {
+  for (const [offset, base] of [
+    [0, 380],
+    [0.1, 520],
+  ] as const) {
+    const t0 = startTime + offset;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(base * pitchScale, t0);
+    osc.frequency.exponentialRampToValueAtTime(base * 2.1 * pitchScale, t0 + 0.08);
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.linearRampToValueAtTime(0.14, t0 + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.095);
+    osc.connect(gain);
+    gain.connect(dest);
+    osc.start(t0);
+    osc.stop(t0 + 0.1);
+  }
+}
+
+function scheduleAnimalSoundByKind(
+  ctx: BaseAudioContext,
+  dest: AudioNode,
+  kind: string,
+  startTime: number,
+  pitch = 1
+) {
+  switch (kind) {
+    case 'dog':
+      scheduleBark(ctx, dest, startTime, pitch);
+      break;
+    case 'chicken':
+      scheduleCluck(ctx, dest, startTime, pitch);
+      break;
+    case 'mouse':
+    case 'bunny':
+    case 'capybara':
+    case 'coati':
+    case 'armadillo':
+    case 'anteater':
+    case 'sloth':
+      scheduleSqueak(ctx, dest, startTime, kind === 'capybara' ? pitch * 0.72 : pitch);
+      break;
+    case 'lion':
+    case 'jaguar':
+    case 'polarBear':
+    case 'alligator':
+      scheduleRoar(ctx, dest, startTime, kind === 'polarBear' ? pitch * 0.88 : pitch);
+      break;
+    case 'hippo':
+      scheduleHippoSound(ctx, dest, startTime, pitch);
+      break;
+    case 'peacock':
+      schedulePeacockSound(ctx, dest, startTime, pitch);
+      break;
+    case 'bee':
+      scheduleBeeSound(ctx, dest, startTime, pitch);
+      break;
+    case 'chameleon':
+      scheduleChameleonSound(ctx, dest, startTime, pitch);
+      break;
+    case 'giraffe':
+    case 'zebra':
+      scheduleGiraffeSound(ctx, dest, startTime, pitch);
+      break;
+    case 'manedWolf':
+    case 'fox':
+      scheduleManedWolfSound(ctx, dest, startTime, kind === 'fox' ? pitch * 1.2 : pitch);
+      break;
+    case 'butterfly':
+      scheduleButterflySound(ctx, dest, startTime, pitch);
+      break;
+    case 'elephant':
+      scheduleElephantTrumpet(ctx, dest, startTime, pitch);
+      break;
+    case 'cow':
+      scheduleCowMoo(ctx, dest, startTime, pitch);
+      break;
+    case 'piggy':
+      schedulePigOink(ctx, dest, startTime, pitch);
+      break;
+    case 'sheep':
+      scheduleSheepBaa(ctx, dest, startTime, pitch);
+      break;
+    case 'owl':
+      scheduleOwlHoot(ctx, dest, startTime, pitch);
+      break;
+    case 'toucan':
+    case 'blueMacaw':
+    case 'parrot':
+    case 'penguin':
+      scheduleTropicalBird(ctx, dest, startTime, kind === 'penguin' ? pitch * 1.15 : pitch);
+      break;
+    case 'monkey':
+    case 'goldenLionTamarin':
+      scheduleMonkeyChatter(ctx, dest, startTime, pitch);
+      break;
+    case 'pinkDolphin':
+    case 'turtle':
+      scheduleWaterBubble(ctx, dest, startTime, pitch);
+      break;
+    default:
+      scheduleMeow(ctx, dest, startTime, pitch);
+      break;
+  }
+}
+
+const MODE_SOUND_SLOT: Partial<Record<AnimalPackMode, string>> = {
+  dogs: 'dog',
+  chickens: 'chicken',
+  mice: 'mouse',
+  lions: 'lion',
+  hippos: 'hippo',
+  peacocks: 'peacock',
+  bees: 'bee',
+  chameleons: 'chameleon',
+  giraffes: 'giraffe',
+  manedWolves: 'manedWolf',
+  butterflies: 'butterfly',
+  capybaras: 'capybara',
+  jaguars: 'jaguar',
+  toucans: 'toucan',
+  blueMacaws: 'blueMacaw',
+  alligators: 'alligator',
+  coatis: 'coati',
+  anteaters: 'anteater',
+  sloths: 'sloth',
+  tamarins: 'goldenLionTamarin',
+  parrots: 'parrot',
+  pinkDolphins: 'pinkDolphin',
+  armadillos: 'armadillo',
+  elephants: 'elephant',
+  penguins: 'penguin',
+  polarBears: 'polarBear',
+  zebras: 'zebra',
+  monkeys: 'monkey',
+  bunnies: 'bunny',
+  piggies: 'piggy',
+  cows: 'cow',
+  sheep: 'sheep',
+  foxes: 'fox',
+  owls: 'owl',
+  turtles: 'turtle',
+};
+
+const BRAZILIAN_SOUND_CYCLE = [
+  'capybara',
+  'jaguar',
+  'toucan',
+  'blueMacaw',
+  'alligator',
+  'goldenLionTamarin',
+  'parrot',
+  'pinkDolphin',
+  'manedWolf',
+];
+
+const MIXED_SOUND_CYCLE = [
+  'cat',
+  'dog',
+  'capybara',
+  'toucan',
+  'elephant',
+  'cow',
+  'piggy',
+  'sheep',
+  'owl',
+  'monkey',
+  'pinkDolphin',
+  'lion',
+];
+
 function scheduleKidsSoundtrack(
   ctx: BaseAudioContext,
   dest: AudioNode,
@@ -390,9 +695,7 @@ function scheduleKidsSoundtrack(
   const melodyParty = [523.25, 783.99, 1046.5, 880.0, 783.99, 659.25, 880.0, 1046.5];
   const bassNotes = [261.63, 261.63, 196.0, 196.0, 220.0, 220.0, 196.0, 196.0];
 
-  const baseStep = style === 'lullaby' ? 0.5 : style === 'party' ? 0.25 : 0.34;
-  const speedTempoScale = animSpeed === 'slow' ? 1.55 : animSpeed === 'gentle' ? 1.25 : 1.0;
-  const stepSec = baseStep * speedTempoScale;
+  const stepSec = getMusicBeatSec(style, animSpeed);
 
   const melody =
     style === 'lullaby' ? melodyLullaby : style === 'party' ? melodyParty : melodyPlayful;
@@ -420,44 +723,20 @@ function scheduleKidsSoundtrack(
     // Playful animal sound periodically
     if (i > 0 && i % 12 === 0) {
       const pitch = 0.9 + ((i + catCount) % 4) * 0.12;
-      if (animalMode === 'chickens') {
-        scheduleCluck(ctx, dest, t + 0.05, pitch);
-      } else if (animalMode === 'dogs') {
-        scheduleBark(ctx, dest, t + 0.05, pitch);
-      } else if (animalMode === 'mice') {
-        scheduleSqueak(ctx, dest, t + 0.05, pitch);
-      } else if (animalMode === 'lions') {
-        scheduleRoar(ctx, dest, t + 0.05, pitch);
-      } else if (animalMode === 'hippos') {
-        scheduleHippoSound(ctx, dest, t + 0.05, pitch);
-      } else if (animalMode === 'peacocks') {
-        schedulePeacockSound(ctx, dest, t + 0.05, pitch);
-      } else if (animalMode === 'bees') {
-        scheduleBeeSound(ctx, dest, t + 0.05, pitch);
-      } else if (animalMode === 'chameleons') {
-        scheduleChameleonSound(ctx, dest, t + 0.05, pitch);
-      } else if (animalMode === 'giraffes') {
-        scheduleGiraffeSound(ctx, dest, t + 0.05, pitch);
-      } else if (animalMode === 'manedWolves') {
-        scheduleManedWolfSound(ctx, dest, t + 0.05, pitch);
-      } else if (animalMode === 'butterflies') {
-        scheduleButterflySound(ctx, dest, t + 0.05, pitch);
+      if (animalMode === 'brazilian') {
+        const slot = Math.floor(i / 12) % BRAZILIAN_SOUND_CYCLE.length;
+        scheduleAnimalSoundByKind(ctx, dest, BRAZILIAN_SOUND_CYCLE[slot], t + 0.05, pitch);
       } else if (animalMode === 'mixed') {
-        const slot = Math.floor(i / 12) % 12;
-        if (slot === 1) scheduleBark(ctx, dest, t + 0.05, pitch);
-        else if (slot === 2) scheduleCluck(ctx, dest, t + 0.05, pitch);
-        else if (slot === 3) scheduleSqueak(ctx, dest, t + 0.05, pitch);
-        else if (slot === 4) scheduleRoar(ctx, dest, t + 0.05, pitch);
-        else if (slot === 5) scheduleHippoSound(ctx, dest, t + 0.05, pitch);
-        else if (slot === 6) schedulePeacockSound(ctx, dest, t + 0.05, pitch);
-        else if (slot === 7) scheduleBeeSound(ctx, dest, t + 0.05, pitch);
-        else if (slot === 8) scheduleChameleonSound(ctx, dest, t + 0.05, pitch);
-        else if (slot === 9) scheduleGiraffeSound(ctx, dest, t + 0.05, pitch);
-        else if (slot === 10) scheduleManedWolfSound(ctx, dest, t + 0.05, pitch);
-        else if (slot === 11) scheduleButterflySound(ctx, dest, t + 0.05, pitch);
-        else scheduleMeow(ctx, dest, t + 0.05, pitch);
+        const slot = Math.floor(i / 12) % MIXED_SOUND_CYCLE.length;
+        scheduleAnimalSoundByKind(ctx, dest, MIXED_SOUND_CYCLE[slot], t + 0.05, pitch);
       } else {
-        scheduleMeow(ctx, dest, t + 0.05, pitch);
+        scheduleAnimalSoundByKind(
+          ctx,
+          dest,
+          MODE_SOUND_SLOT[animalMode] ?? 'cat',
+          t + 0.05,
+          pitch
+        );
       }
     }
   }
@@ -533,22 +812,7 @@ export class PreviewAudioController {
     }
   }
 
-  public playPokeMeow(
-    kind:
-      | 'cat'
-      | 'dog'
-      | 'chicken'
-      | 'mouse'
-      | 'lion'
-      | 'hippo'
-      | 'peacock'
-      | 'bee'
-      | 'chameleon'
-      | 'giraffe'
-      | 'manedWolf'
-      | 'butterfly'
-      | boolean = 'cat'
-  ) {
+  public playPokeMeow(kind: string | boolean = 'cat', pitchMult = 1) {
     if (this.muted) return;
     try {
       if (!this.ctx) this.ctx = new AudioContext();
@@ -556,32 +820,9 @@ export class PreviewAudioController {
       const g = this.ctx.createGain();
       g.gain.value = 0.55;
       g.connect(this.ctx.destination);
-      const pitch = 0.95 + Math.random() * 0.25;
-      if (kind === 'dog' || kind === true) {
-        scheduleBark(this.ctx, g, this.ctx.currentTime, pitch);
-      } else if (kind === 'chicken') {
-        scheduleCluck(this.ctx, g, this.ctx.currentTime, pitch);
-      } else if (kind === 'mouse') {
-        scheduleSqueak(this.ctx, g, this.ctx.currentTime, pitch);
-      } else if (kind === 'lion') {
-        scheduleRoar(this.ctx, g, this.ctx.currentTime, pitch);
-      } else if (kind === 'hippo') {
-        scheduleHippoSound(this.ctx, g, this.ctx.currentTime, pitch);
-      } else if (kind === 'peacock') {
-        schedulePeacockSound(this.ctx, g, this.ctx.currentTime, pitch);
-      } else if (kind === 'bee') {
-        scheduleBeeSound(this.ctx, g, this.ctx.currentTime, pitch);
-      } else if (kind === 'chameleon') {
-        scheduleChameleonSound(this.ctx, g, this.ctx.currentTime, pitch);
-      } else if (kind === 'giraffe') {
-        scheduleGiraffeSound(this.ctx, g, this.ctx.currentTime, pitch);
-      } else if (kind === 'manedWolf') {
-        scheduleManedWolfSound(this.ctx, g, this.ctx.currentTime, pitch);
-      } else if (kind === 'butterfly') {
-        scheduleButterflySound(this.ctx, g, this.ctx.currentTime, pitch);
-      } else {
-        scheduleMeow(this.ctx, g, this.ctx.currentTime, pitch);
-      }
+      const pitch = (0.95 + Math.random() * 0.22) * pitchMult;
+      const normalized = kind === true ? 'dog' : kind === false ? 'cat' : kind;
+      scheduleAnimalSoundByKind(this.ctx, g, normalized, this.ctx.currentTime, pitch);
     } catch {
       // ignore
     }

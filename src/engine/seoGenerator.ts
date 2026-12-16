@@ -23,86 +23,135 @@ function formatDurationWords(sec: number, lang: 'pt-BR' | 'en' | 'es'): string {
   return rem === 0 ? `${mins} ${mins === 1 ? 'minuto' : 'minutos'}` : `${mins}m ${rem}s`;
 }
 
-function getAnimalNoun(mode: VideoConfig['animalMode'], lang: 'pt-BR' | 'en' | 'es') {
-  if (lang === 'en') {
-    return mode === 'dogs'
-      ? { plural: 'Puppies', upper: 'PUPPIES', lower: 'puppies' }
-      : mode === 'chickens'
-        ? { plural: 'Chickens', upper: 'CHICKENS', lower: 'chickens' }
-        : mode === 'mice'
-          ? { plural: 'Little Mice', upper: 'MICE', lower: 'little mice' }
-          : mode === 'lions'
-            ? { plural: 'Lions', upper: 'LIONS', lower: 'lions' }
-            : mode === 'hippos'
-              ? { plural: 'Hippos', upper: 'HIPPOS', lower: 'hippos' }
-              : mode === 'peacocks'
-                ? { plural: 'Peacocks', upper: 'PEACOCKS', lower: 'peacocks' }
-                : mode === 'bees'
-                  ? { plural: 'Bees', upper: 'BEES', lower: 'bees' }
-                  : mode === 'chameleons'
-                    ? { plural: 'Chameleons', upper: 'CHAMELEONS', lower: 'chameleons' }
-                    : mode === 'giraffes'
-                      ? { plural: 'Giraffes', upper: 'GIRAFFES', lower: 'giraffes' }
-                      : mode === 'manedWolves'
-                        ? { plural: 'Maned Wolves', upper: 'MANED WOLVES', lower: 'maned wolves' }
-                        : mode === 'butterflies'
-                          ? { plural: 'Butterflies', upper: 'BUTTERFLIES', lower: 'butterflies' }
-                          : mode === 'mixed'
-                            ? { plural: 'Cute Pets', upper: 'PETS', lower: 'cute pets' }
-                            : { plural: 'Cats', upper: 'CATS', lower: 'cats' };
-  }
-  if (lang === 'es') {
-    return mode === 'dogs'
-      ? { plural: 'Perritos', upper: 'PERRITOS', lower: 'perritos' }
-      : mode === 'chickens'
-        ? { plural: 'Gallinitas', upper: 'GALLINITAS', lower: 'gallinitas' }
-        : mode === 'mice'
-          ? { plural: 'Ratoncitos', upper: 'RATONCITOS', lower: 'ratoncitos' }
-          : mode === 'lions'
-            ? { plural: 'Leones', upper: 'LEONES', lower: 'leones' }
-            : mode === 'hippos'
-              ? { plural: 'Hipopótamos', upper: 'HIPOPÓTAMOS', lower: 'hipopótamos' }
-              : mode === 'peacocks'
-                ? { plural: 'Pavos Reales', upper: 'PAVOS REALES', lower: 'pavos reales' }
-                : mode === 'bees'
-                  ? { plural: 'Abejitas', upper: 'ABEJITAS', lower: 'abejitas' }
-                  : mode === 'chameleons'
-                    ? { plural: 'Camaleones', upper: 'CAMALEONES', lower: 'camaleones' }
-                    : mode === 'giraffes'
-                      ? { plural: 'Jirafas', upper: 'JIRAFAS', lower: 'jirafas' }
-                      : mode === 'manedWolves'
-                        ? { plural: 'Lobos de Crin', upper: 'LOBOS DE CRIN', lower: 'lobos de crin' }
-                        : mode === 'butterflies'
-                          ? { plural: 'Mariposas', upper: 'MARIPOSAS', lower: 'mariposas' }
-                          : mode === 'mixed'
-                            ? { plural: 'Animalitos', upper: 'MASCOTAS', lower: 'mascotas' }
-                            : { plural: 'Gatitos', upper: 'GATITOS', lower: 'gatitos' };
-  }
-  return mode === 'dogs'
-    ? { plural: 'Cachorrinhos', upper: 'CACHORRINHOS', lower: 'cachorrinhos' }
-    : mode === 'chickens'
-      ? { plural: 'Galinhas', upper: 'GALINHAS', lower: 'galinhas' }
-      : mode === 'mice'
-        ? { plural: 'Ratinhos', upper: 'RATINHOS', lower: 'ratinhos' }
-        : mode === 'lions'
-          ? { plural: 'Leões', upper: 'LEÕES', lower: 'leões' }
-          : mode === 'hippos'
-            ? { plural: 'Hipopótamos', upper: 'HIPOPÓTAMOS', lower: 'hipopótamos' }
-            : mode === 'peacocks'
-              ? { plural: 'Pavões', upper: 'PAVÕES', lower: 'pavões' }
-              : mode === 'bees'
-                ? { plural: 'Abelhas', upper: 'ABELHAS', lower: 'abelhas' }
-                : mode === 'chameleons'
-                  ? { plural: 'Camaleões', upper: 'CAMALEÕES', lower: 'camaleões' }
-                  : mode === 'giraffes'
-                    ? { plural: 'Girafas', upper: 'GIRAFAS', lower: 'girafas' }
-                    : mode === 'manedWolves'
-                      ? { plural: 'Lobos-Guará', upper: 'LOBOS-GUARÁ', lower: 'lobos-guará' }
-                      : mode === 'butterflies'
-                        ? { plural: 'Borboletas', upper: 'BORBOLETAS', lower: 'borboletas' }
-                        : mode === 'mixed'
-                          ? { plural: 'Bichinhos', upper: 'BICHINHOS', lower: 'bichinhos' }
-                          : { plural: 'Gatinhos', upper: 'GATINHOS', lower: 'gatinhos' };
+type NounForms = { plural: string; upper: string; lower: string };
+
+const NOUNS_EN: Record<string, NounForms> = {
+  cats: { plural: 'Cats', upper: 'CATS', lower: 'cats' },
+  dogs: { plural: 'Puppies', upper: 'PUPPIES', lower: 'puppies' },
+  chickens: { plural: 'Chickens', upper: 'CHICKENS', lower: 'chickens' },
+  mice: { plural: 'Little Mice', upper: 'MICE', lower: 'little mice' },
+  lions: { plural: 'Lions', upper: 'LIONS', lower: 'lions' },
+  hippos: { plural: 'Hippos', upper: 'HIPPOS', lower: 'hippos' },
+  peacocks: { plural: 'Peacocks', upper: 'PEACOCKS', lower: 'peacocks' },
+  bees: { plural: 'Bees', upper: 'BEES', lower: 'bees' },
+  chameleons: { plural: 'Chameleons', upper: 'CHAMELEONS', lower: 'chameleons' },
+  giraffes: { plural: 'Giraffes', upper: 'GIRAFFES', lower: 'giraffes' },
+  manedWolves: { plural: 'Maned Wolves', upper: 'MANED WOLVES', lower: 'maned wolves' },
+  butterflies: { plural: 'Butterflies', upper: 'BUTTERFLIES', lower: 'butterflies' },
+  brazilian: { plural: 'Brazilian Animals', upper: 'BRAZILIAN ANIMALS', lower: 'Brazilian animals' },
+  capybaras: { plural: 'Capybaras', upper: 'CAPYBARAS', lower: 'capybaras' },
+  jaguars: { plural: 'Jaguars', upper: 'JAGUARS', lower: 'jaguars' },
+  toucans: { plural: 'Toucans', upper: 'TOUCANS', lower: 'toucans' },
+  blueMacaws: { plural: 'Blue Macaws', upper: 'BLUE MACAWS', lower: 'blue macaws' },
+  alligators: { plural: 'Alligators', upper: 'ALLIGATORS', lower: 'alligators' },
+  coatis: { plural: 'Coatis', upper: 'COATIS', lower: 'coatis' },
+  anteaters: { plural: 'Anteaters', upper: 'ANTEATERS', lower: 'anteaters' },
+  sloths: { plural: 'Sloths', upper: 'SLOTHS', lower: 'sloths' },
+  tamarins: { plural: 'Golden Tamarins', upper: 'TAMARINS', lower: 'golden tamarins' },
+  parrots: { plural: 'Parrots', upper: 'PARROTS', lower: 'parrots' },
+  pinkDolphins: { plural: 'Pink Dolphins', upper: 'PINK DOLPHINS', lower: 'pink dolphins' },
+  armadillos: { plural: 'Armadillos', upper: 'ARMADILLOS', lower: 'armadillos' },
+  elephants: { plural: 'Elephants', upper: 'ELEPHANTS', lower: 'elephants' },
+  penguins: { plural: 'Penguins', upper: 'PENGUINS', lower: 'penguins' },
+  polarBears: { plural: 'Polar Bears', upper: 'POLAR BEARS', lower: 'polar bears' },
+  zebras: { plural: 'Zebras', upper: 'ZEBRAS', lower: 'zebras' },
+  monkeys: { plural: 'Monkeys', upper: 'MONKEYS', lower: 'monkeys' },
+  bunnies: { plural: 'Bunnies', upper: 'BUNNIES', lower: 'bunnies' },
+  piggies: { plural: 'Piggies', upper: 'PIGGIES', lower: 'piggies' },
+  cows: { plural: 'Cows', upper: 'COWS', lower: 'cows' },
+  sheep: { plural: 'Sheep', upper: 'SHEEP', lower: 'sheep' },
+  foxes: { plural: 'Foxes', upper: 'FOXES', lower: 'foxes' },
+  owls: { plural: 'Owls', upper: 'OWLS', lower: 'owls' },
+  turtles: { plural: 'Turtles', upper: 'TURTLES', lower: 'turtles' },
+  mixed: { plural: 'Cute Pets', upper: 'PETS', lower: 'cute pets' },
+};
+
+const NOUNS_ES: Record<string, NounForms> = {
+  cats: { plural: 'Gatitos', upper: 'GATITOS', lower: 'gatitos' },
+  dogs: { plural: 'Perritos', upper: 'PERRITOS', lower: 'perritos' },
+  chickens: { plural: 'Gallinitas', upper: 'GALLINITAS', lower: 'gallinitas' },
+  mice: { plural: 'Ratoncitos', upper: 'RATONCITOS', lower: 'ratoncitos' },
+  lions: { plural: 'Leones', upper: 'LEONES', lower: 'leones' },
+  hippos: { plural: 'Hipopótamos', upper: 'HIPOPÓTAMOS', lower: 'hipopótamos' },
+  peacocks: { plural: 'Pavos Reales', upper: 'PAVOS REALES', lower: 'pavos reales' },
+  bees: { plural: 'Abejitas', upper: 'ABEJITAS', lower: 'abejitas' },
+  chameleons: { plural: 'Camaleones', upper: 'CAMALEONES', lower: 'camaleones' },
+  giraffes: { plural: 'Jirafas', upper: 'JIRAFAS', lower: 'jirafas' },
+  manedWolves: { plural: 'Lobos de Crin', upper: 'LOBOS DE CRIN', lower: 'lobos de crin' },
+  butterflies: { plural: 'Mariposas', upper: 'MARIPOSAS', lower: 'mariposas' },
+  brazilian: { plural: 'Fauna Brasileña', upper: 'FAUNA BRASILEÑA', lower: 'animales brasileños' },
+  capybaras: { plural: 'Capibaras', upper: 'CAPIBARAS', lower: 'capibaras' },
+  jaguars: { plural: 'Jaguares', upper: 'JAGUARES', lower: 'jaguares' },
+  toucans: { plural: 'Tucanes', upper: 'TUCANES', lower: 'tucanes' },
+  blueMacaws: { plural: 'Guacamayos', upper: 'GUACAMAYOS', lower: 'guacamayos' },
+  alligators: { plural: 'Caimanes', upper: 'CAIMANES', lower: 'caimanes' },
+  coatis: { plural: 'Coatíes', upper: 'COATÍES', lower: 'coatíes' },
+  anteaters: { plural: 'Osos Hormigueros', upper: 'OSOS HORMIGUEROS', lower: 'osos hormigueros' },
+  sloths: { plural: 'Perezosos', upper: 'PEREZOSOS', lower: 'perezosos' },
+  tamarins: { plural: 'Tamarinos', upper: 'TAMARINOS', lower: 'tamarinos' },
+  parrots: { plural: 'Loros', upper: 'LOROS', lower: 'loros' },
+  pinkDolphins: { plural: 'Delfines Rosados', upper: 'DELFINES ROSADOS', lower: 'delfines rosados' },
+  armadillos: { plural: 'Armadillos', upper: 'ARMADILLOS', lower: 'armadillos' },
+  elephants: { plural: 'Elefantes', upper: 'ELEFANTES', lower: 'elefantes' },
+  penguins: { plural: 'Pingüinos', upper: 'PINGÜINOS', lower: 'pingüinos' },
+  polarBears: { plural: 'Osos Polares', upper: 'OSOS POLARES', lower: 'osos polares' },
+  zebras: { plural: 'Cebras', upper: 'CEBRAS', lower: 'cebras' },
+  monkeys: { plural: 'Monitos', upper: 'MONITOS', lower: 'monitos' },
+  bunnies: { plural: 'Conejitos', upper: 'CONEJITOS', lower: 'conejitos' },
+  piggies: { plural: 'Cerditos', upper: 'CERDITOS', lower: 'cerditos' },
+  cows: { plural: 'Vaquitas', upper: 'VAQUITAS', lower: 'vaquitas' },
+  sheep: { plural: 'Ovejitas', upper: 'OVEJITAS', lower: 'ovejitas' },
+  foxes: { plural: 'Zorritos', upper: 'ZORRITOS', lower: 'zorritos' },
+  owls: { plural: 'Búhos', upper: 'BÚHOS', lower: 'búhos' },
+  turtles: { plural: 'Tortugas', upper: 'TORTUGAS', lower: 'tortugas' },
+  mixed: { plural: 'Animalitos', upper: 'MASCOTAS', lower: 'mascotas' },
+};
+
+const NOUNS_PT: Record<string, NounForms> = {
+  cats: { plural: 'Gatinhos', upper: 'GATINHOS', lower: 'gatinhos' },
+  dogs: { plural: 'Cachorrinhos', upper: 'CACHORRINHOS', lower: 'cachorrinhos' },
+  chickens: { plural: 'Galinhas', upper: 'GALINHAS', lower: 'galinhas' },
+  mice: { plural: 'Ratinhos', upper: 'RATINHOS', lower: 'ratinhos' },
+  lions: { plural: 'Leões', upper: 'LEÕES', lower: 'leões' },
+  hippos: { plural: 'Hipopótamos', upper: 'HIPOPÓTAMOS', lower: 'hipopótamos' },
+  peacocks: { plural: 'Pavões', upper: 'PAVÕES', lower: 'pavões' },
+  bees: { plural: 'Abelhas', upper: 'ABELHAS', lower: 'abelhas' },
+  chameleons: { plural: 'Camaleões', upper: 'CAMALEÕES', lower: 'camaleões' },
+  giraffes: { plural: 'Girafas', upper: 'GIRAFAS', lower: 'girafas' },
+  manedWolves: { plural: 'Lobos-Guará', upper: 'LOBOS-GUARÁ', lower: 'lobos-guará' },
+  butterflies: { plural: 'Borboletas', upper: 'BORBOLETAS', lower: 'borboletas' },
+  brazilian: { plural: 'Animais Brasileiros', upper: 'FAUNA BRASILEIRA', lower: 'animais brasileiros' },
+  capybaras: { plural: 'Capivaras', upper: 'CAPIVARAS', lower: 'capivaras' },
+  jaguars: { plural: 'Onças-Pintadas', upper: 'ONÇAS-PINTADAS', lower: 'onças-pintadas' },
+  toucans: { plural: 'Tucanos', upper: 'TUCANOS', lower: 'tucanos' },
+  blueMacaws: { plural: 'Araras-Azuis', upper: 'ARARAS-AZUIS', lower: 'araras-azuis' },
+  alligators: { plural: 'Jacarés', upper: 'JACARÉS', lower: 'jacarés' },
+  coatis: { plural: 'Quatis', upper: 'QUATIS', lower: 'quatis' },
+  anteaters: { plural: 'Tamanduás', upper: 'TAMANDUÁS', lower: 'tamanduás' },
+  sloths: { plural: 'Bichos-Preguiça', upper: 'PREGUIÇAS', lower: 'bichos-preguiça' },
+  tamarins: { plural: 'Micos-Leão', upper: 'MICOS-LEÃO', lower: 'micos-leão' },
+  parrots: { plural: 'Papagaios', upper: 'PAPAGAIOS', lower: 'papagaios' },
+  pinkDolphins: { plural: 'Botos-Cor-de-Rosa', upper: 'BOTOS-COR-DE-ROSA', lower: 'botos-cor-de-rosa' },
+  armadillos: { plural: 'Tatus', upper: 'TATUS', lower: 'tatus' },
+  elephants: { plural: 'Elefantes', upper: 'ELEFANTES', lower: 'elefantes' },
+  penguins: { plural: 'Pinguins', upper: 'PINGUINS', lower: 'pinguins' },
+  polarBears: { plural: 'Ursos Polares', upper: 'URSOS POLARES', lower: 'ursos polares' },
+  zebras: { plural: 'Zebras', upper: 'ZEBRAS', lower: 'zebras' },
+  monkeys: { plural: 'Macacos', upper: 'MACACOS', lower: 'macacos' },
+  bunnies: { plural: 'Coelhos', upper: 'COELHOS', lower: 'coelhos' },
+  piggies: { plural: 'Porquinhos', upper: 'PORQUINHOS', lower: 'porquinhos' },
+  cows: { plural: 'Vaquinhas', upper: 'VAQUINHAS', lower: 'vaquinhas' },
+  sheep: { plural: 'Ovelhas', upper: 'OVELHAS', lower: 'ovelhas' },
+  foxes: { plural: 'Raposas', upper: 'RAPOSAS', lower: 'raposas' },
+  owls: { plural: 'Corujas', upper: 'CORUJAS', lower: 'corujas' },
+  turtles: { plural: 'Tartarugas', upper: 'TARTARUGAS', lower: 'tartarugas' },
+  mixed: { plural: 'Bichinhos', upper: 'BICHINHOS', lower: 'bichinhos' },
+};
+
+function getAnimalNoun(mode: VideoConfig['animalMode'], lang: 'pt-BR' | 'en' | 'es'): NounForms {
+  if (lang === 'en') return NOUNS_EN[mode] ?? NOUNS_EN.cats;
+  if (lang === 'es') return NOUNS_ES[mode] ?? NOUNS_ES.cats;
+  return NOUNS_PT[mode] ?? NOUNS_PT.cats;
 }
 
 export function buildInstantKidsSeo(
@@ -348,32 +397,11 @@ export function buildInstantKidsSeo(
     `turma dos ${noun.lower}`,
   ];
 
+  const ptTag = `#${noun.plural.replace(/[\s-]+/g, '')}Fofos`;
   const hashtags = [
     '#YouTubeKids',
-    config.animalMode === 'dogs'
-      ? '#CachorrinhosFofos'
-      : config.animalMode === 'chickens'
-        ? '#GalinhasFofas'
-        : config.animalMode === 'mice'
-          ? '#RatinhosFofos'
-          : config.animalMode === 'lions'
-            ? '#LeõesFofos'
-            : config.animalMode === 'hippos'
-              ? '#HipopótamosFofos'
-              : config.animalMode === 'peacocks'
-                ? '#PavõesFofos'
-                : config.animalMode === 'bees'
-                  ? '#AbelhasFofas'
-                  : config.animalMode === 'chameleons'
-                    ? '#CamaleõesFofos'
-                    : config.animalMode === 'giraffes'
-                      ? '#GirafasFofas'
-                      : config.animalMode === 'manedWolves'
-                        ? '#LobosGuaráFofos'
-                        : config.animalMode === 'butterflies'
-                          ? '#BorboletasFofas'
-                          : '#BichinhosFofos',
-    '#DesenhoInfantil',
+    ptTag,
+    config.animalMode === 'brazilian' ? '#FaunaBrasileira' : '#DesenhoInfantil',
     '#AprendaAsCores',
     '#EducaçãoInfantil',
   ];

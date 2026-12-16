@@ -15,7 +15,32 @@ export type AnimalSpecies =
   | 'chameleon'
   | 'giraffe'
   | 'manedWolf'
-  | 'butterfly';
+  | 'butterfly'
+  // 24 novos animais (brasileiros primeiro)
+  | 'capybara'
+  | 'jaguar'
+  | 'toucan'
+  | 'blueMacaw'
+  | 'alligator'
+  | 'coati'
+  | 'anteater'
+  | 'sloth'
+  | 'goldenLionTamarin'
+  | 'parrot'
+  | 'pinkDolphin'
+  | 'armadillo'
+  | 'elephant'
+  | 'penguin'
+  | 'polarBear'
+  | 'zebra'
+  | 'monkey'
+  | 'bunny'
+  | 'piggy'
+  | 'cow'
+  | 'sheep'
+  | 'fox'
+  | 'owl'
+  | 'turtle';
 
 export type AnimalPackMode =
   | 'cats'
@@ -30,11 +55,47 @@ export type AnimalPackMode =
   | 'giraffes'
   | 'manedWolves'
   | 'butterflies'
+  | 'brazilian'
+  | 'capybaras'
+  | 'jaguars'
+  | 'toucans'
+  | 'blueMacaws'
+  | 'alligators'
+  | 'coatis'
+  | 'anteaters'
+  | 'sloths'
+  | 'tamarins'
+  | 'parrots'
+  | 'pinkDolphins'
+  | 'armadillos'
+  | 'elephants'
+  | 'penguins'
+  | 'polarBears'
+  | 'zebras'
+  | 'monkeys'
+  | 'bunnies'
+  | 'piggies'
+  | 'cows'
+  | 'sheep'
+  | 'foxes'
+  | 'owls'
+  | 'turtles'
   | 'mixed';
 
 export type CatPattern = 'tabby' | 'calico' | 'plain';
 
-export type CatAccessory = 'none' | 'bow' | 'crown' | 'partyHat' | 'glasses' | 'starClip';
+export type CatAccessory =
+  | 'none'
+  | 'partyHat'
+  | 'glasses'
+  | 'bow'
+  | 'bowtie'
+  | 'crown'
+  | 'scarf'
+  | 'santaHat'
+  | 'beeAntennae'
+  | 'wings'
+  | 'starClip';
 
 export type CatSoloAnimationId =
   | 'springWobble'
@@ -61,6 +122,8 @@ export interface WobbleCatConfig {
   colorLabel: string;
   accessory: CatAccessory;
   soloAnim: CatSoloAnimationId;
+  isGolden?: boolean;
+  isBaby?: boolean;
 }
 
 export type AnimationFormatId =
@@ -81,6 +144,14 @@ export type AnimationFormatId =
   | 'rainbowPop';
 
 export type ScenarioId =
+  | 'cerrado'
+  | 'pantanal'
+  | 'amazonia'
+  | 'savana'
+  | 'poloNorte'
+  | 'oceanBubbles'
+  | 'fazenda'
+  | 'natal'
   | 'craftTable'
   | 'petShelter'
   | 'chickenCoop'
@@ -91,8 +162,7 @@ export type ScenarioId =
   | 'rainbowRoom'
   | 'sunnyMeadow'
   | 'candyLand'
-  | 'starrySpace'
-  | 'oceanBubbles';
+  | 'starrySpace';
 
 export type KidsOverlayMode = 'none' | 'names' | 'counting' | 'colors';
 
@@ -106,6 +176,8 @@ export interface VideoConfig {
   animalMode: AnimalPackMode;
   animationFormat: AnimationFormatId;
   enable3DIntro: boolean;
+  jumpingEntrance: boolean;
+  finaleSequence: boolean;
   introHeroIndex: number;
   animSpeed: AnimSpeed;
   scenario: ScenarioId;
@@ -172,4 +244,14 @@ export interface ScenarioMeta {
   skyBottom: string;
   floorColor: string;
   accentHex: string;
+}
+
+export function getMusicBeatSec(
+  style: MusicStyle,
+  animSpeed: AnimSpeed
+): number {
+  const baseStep = style === 'lullaby' ? 0.5 : style === 'party' ? 0.25 : 0.34;
+  const speedTempoScale =
+    animSpeed === 'slow' ? 1.55 : animSpeed === 'gentle' ? 1.25 : 1.0;
+  return baseStep * speedTempoScale;
 }

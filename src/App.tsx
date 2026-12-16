@@ -18,6 +18,7 @@ import { VideoStage } from './components/VideoStage';
 import { renderVideoFrame } from './engine/canvasRenderer';
 import {
   ANIMATION_FORMATS,
+  assignSpecialAndBaby,
   createInitialCats,
   createRandomCat,
   generateRandomCats,
@@ -43,26 +44,84 @@ type WorkspaceTab = 'studio' | 'scenarios' | 'seo';
 const CAT_COUNT_PRESETS = [1, 3, 5, 6, 8, 10, 12];
 const DURATION_OPTIONS = [15, 30, 60, 90, 120, 180];
 
-const ANIMAL_MODE_OPTIONS: Array<{ id: AnimalPackMode; label: string }> = [
-  { id: 'cats', label: 'Gatinhos' },
-  { id: 'dogs', label: 'Cachorrinhos' },
-  { id: 'chickens', label: 'Galinhas' },
-  { id: 'mice', label: 'Ratinhos' },
-  { id: 'lions', label: 'Leões' },
-  { id: 'hippos', label: 'Hipopótamos' },
-  { id: 'peacocks', label: 'Pavões' },
-  { id: 'bees', label: 'Abelhas' },
-  { id: 'chameleons', label: 'Camaleões' },
-  { id: 'giraffes', label: 'Girafas' },
-  { id: 'manedWolves', label: 'Lobos-Guará' },
-  { id: 'butterflies', label: 'Borboletas' },
-  { id: 'mixed', label: 'Misturado' },
+const ANIMAL_MODE_OPTIONS: Array<{ id: AnimalPackMode; label: string; singular?: string; feminine?: boolean }> = [
+  { id: 'brazilian', label: 'Fauna Brasileira', singular: 'animal brasileiro' },
+  { id: 'capybaras', label: 'Capivaras', singular: 'capivara', feminine: true },
+  { id: 'jaguars', label: 'Onças-pintadas', singular: 'onça-pintada', feminine: true },
+  { id: 'toucans', label: 'Tucanos', singular: 'tucano' },
+  { id: 'blueMacaws', label: 'Araras-azuis', singular: 'arara-azul', feminine: true },
+  { id: 'alligators', label: 'Jacarés', singular: 'jacaré' },
+  { id: 'coatis', label: 'Quatis', singular: 'quati' },
+  { id: 'anteaters', label: 'Tamanduás', singular: 'tamanduá' },
+  { id: 'sloths', label: 'Bichos-preguiça', singular: 'bicho-preguiça' },
+  { id: 'tamarins', label: 'Micos-leão', singular: 'mico-leão' },
+  { id: 'parrots', label: 'Papagaios', singular: 'papagaio' },
+  { id: 'pinkDolphins', label: 'Botos-cor-de-rosa', singular: 'boto-cor-de-rosa' },
+  { id: 'armadillos', label: 'Tatus', singular: 'tatu' },
+  { id: 'manedWolves', label: 'Lobos-Guará', singular: 'lobo-guará' },
+  { id: 'elephants', label: 'Elefantes', singular: 'elefante' },
+  { id: 'penguins', label: 'Pinguins', singular: 'pinguim' },
+  { id: 'polarBears', label: 'Ursos polares', singular: 'urso polar' },
+  { id: 'zebras', label: 'Zebras', singular: 'zebra', feminine: true },
+  { id: 'monkeys', label: 'Macacos', singular: 'macaco' },
+  { id: 'bunnies', label: 'Coelhos', singular: 'coelho' },
+  { id: 'piggies', label: 'Porquinhos', singular: 'porquinho' },
+  { id: 'cows', label: 'Vaquinhas', singular: 'vaquinha', feminine: true },
+  { id: 'sheep', label: 'Ovelhas', singular: 'ovelha', feminine: true },
+  { id: 'foxes', label: 'Raposas', singular: 'raposa', feminine: true },
+  { id: 'owls', label: 'Corujas', singular: 'coruja', feminine: true },
+  { id: 'turtles', label: 'Tartarugas', singular: 'tartaruga', feminine: true },
+  { id: 'cats', label: 'Gatinhos', singular: 'gatinho' },
+  { id: 'dogs', label: 'Cachorrinhos', singular: 'cachorrinho' },
+  { id: 'chickens', label: 'Galinhas', singular: 'galinha', feminine: true },
+  { id: 'mice', label: 'Ratinhos', singular: 'ratinho' },
+  { id: 'lions', label: 'Leões', singular: 'leão' },
+  { id: 'hippos', label: 'Hipopótamos', singular: 'hipopótamo' },
+  { id: 'peacocks', label: 'Pavões', singular: 'pavão' },
+  { id: 'bees', label: 'Abelhas', singular: 'abelha', feminine: true },
+  { id: 'chameleons', label: 'Camaleões', singular: 'camaleão' },
+  { id: 'giraffes', label: 'Girafas', singular: 'girafa', feminine: true },
+  { id: 'butterflies', label: 'Borboletas', singular: 'borboleta', feminine: true },
+  { id: 'mixed', label: 'Misturado', singular: 'bichinho' },
 ];
 
 const COOP_PREVIEW_CATS = createInitialCats(6, 'chickens');
 const JUNGLE_PREVIEW_CATS = createInitialCats(3, 'lions');
 const HIPPO_PREVIEW_CATS = createInitialCats(3, 'hippos');
 const BEE_PREVIEW_CATS = createInitialCats(6, 'bees');
+const CERRADO_PREVIEW_CATS = createInitialCats(3, 'manedWolves');
+const PANTANAL_PREVIEW_CATS = [
+  ...createInitialCats(2, 'capybaras'),
+  ...createInitialCats(1, 'alligators'),
+];
+const AMAZONIA_PREVIEW_CATS = [
+  ...createInitialCats(2, 'blueMacaws'),
+  ...createInitialCats(1, 'sloths'),
+];
+const SAVANA_PREVIEW_CATS = [
+  ...createInitialCats(1, 'lions'),
+  ...createInitialCats(1, 'giraffes'),
+  ...createInitialCats(1, 'zebras'),
+  ...createInitialCats(1, 'elephants'),
+];
+const POLO_NORTE_PREVIEW_CATS = [
+  ...createInitialCats(2, 'penguins'),
+  ...createInitialCats(1, 'polarBears'),
+];
+const OCEAN_PREVIEW_CATS = [
+  ...createInitialCats(2, 'pinkDolphins'),
+  ...createInitialCats(1, 'turtles'),
+];
+const FAZENDA_PREVIEW_CATS = [
+  ...createInitialCats(1, 'cows'),
+  ...createInitialCats(1, 'piggies'),
+  ...createInitialCats(1, 'sheep'),
+  ...createInitialCats(1, 'bunnies'),
+];
+const NATAL_PREVIEW_CATS = createInitialCats(4, 'brazilian').map((c, idx) => ({
+  ...c,
+  accessory: idx % 2 === 0 ? ('santaHat' as const) : ('scarf' as const),
+}));
 
 function formatDurationLabel(sec: number): string {
   if (sec < 60) return `${sec}s`;
@@ -72,19 +131,12 @@ function formatDurationLabel(sec: number): string {
 }
 
 function getAnimalNounLower(mode: AnimalPackMode, count: number): string {
-  if (mode === 'dogs') return count === 1 ? 'cachorrinho' : 'cachorrinhos';
-  if (mode === 'chickens') return count === 1 ? 'galinha' : 'galinhas';
-  if (mode === 'mice') return count === 1 ? 'ratinho' : 'ratinhos';
-  if (mode === 'lions') return count === 1 ? 'leão' : 'leões';
-  if (mode === 'hippos') return count === 1 ? 'hipopótamo' : 'hipopótamos';
-  if (mode === 'peacocks') return count === 1 ? 'pavão' : 'pavões';
-  if (mode === 'bees') return count === 1 ? 'abelha' : 'abelhas';
-  if (mode === 'chameleons') return count === 1 ? 'camaleão' : 'camaleões';
-  if (mode === 'giraffes') return count === 1 ? 'girafa' : 'girafas';
-  if (mode === 'manedWolves') return count === 1 ? 'lobo-guará' : 'lobos-guará';
-  if (mode === 'butterflies') return count === 1 ? 'borboleta' : 'borboletas';
+  const entry = ANIMAL_MODE_OPTIONS.find((o) => o.id === mode);
+  if (!entry) return count === 1 ? 'gatinho' : 'gatinhos';
   if (mode === 'mixed') return count === 1 ? 'bichinho' : 'bichinhos';
-  return count === 1 ? 'gatinho' : 'gatinhos';
+  if (mode === 'brazilian') return count === 1 ? 'animal brasileiro' : 'animais brasileiros';
+  if (count === 1 && entry.singular) return entry.singular;
+  return entry.label.toLowerCase();
 }
 
 const ANIM_SPEED_OPTIONS: Array<{ id: AnimSpeed; label: string; factor: string }> = [
@@ -111,18 +163,20 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('studio');
 
   const [videoConfig, setVideoConfig] = useState<VideoConfig>(() => ({
-    cats: createInitialCats(12, 'cats'),
+    cats: createInitialCats(12, 'brazilian'),
     catCount: 12,
-    animalMode: 'cats',
+    animalMode: 'brazilian',
     animationFormat: 'randomMix',
     animSpeed: 'gentle',
     enable3DIntro: true,
+    jumpingEntrance: true,
+    finaleSequence: true,
     introHeroIndex: 0,
-    scenario: 'craftTable',
+    scenario: 'pantanal',
     durationSec: 60,
     overlayMode: 'names',
     showTitleCard: true,
-    videoTitleText: 'A Turma dos 12 Gatinhos!',
+    videoTitleText: 'A Turma dos 12 Animais Brasileiros!',
     musicStyle: 'playful',
   }));
 
@@ -172,38 +226,15 @@ export default function App() {
 
   const handleAnimalModeChange = (nextMode: AnimalPackMode) => {
     setSelectedCatIndex(null);
+    const meta = ANIMAL_MODE_OPTIONS.find((o) => o.id === nextMode);
+    const noun =
+      nextMode === 'brazilian'
+        ? 'Animais Brasileiros'
+        : nextMode === 'mixed'
+          ? 'Bichinhos'
+          : meta?.label ?? 'Gatinhos';
+    const isFeminine = Boolean(meta?.feminine);
     setVideoConfig((prev) => {
-      const noun =
-        nextMode === 'dogs'
-          ? 'Cachorrinhos'
-          : nextMode === 'chickens'
-            ? 'Galinhas'
-            : nextMode === 'mice'
-              ? 'Ratinhos'
-              : nextMode === 'lions'
-                ? 'Leões'
-                : nextMode === 'hippos'
-                  ? 'Hipopótamos'
-                  : nextMode === 'peacocks'
-                    ? 'Pavões'
-                    : nextMode === 'bees'
-                      ? 'Abelhas'
-                      : nextMode === 'chameleons'
-                        ? 'Camaleões'
-                        : nextMode === 'giraffes'
-                          ? 'Girafas'
-                          : nextMode === 'manedWolves'
-                            ? 'Lobos-Guará'
-                            : nextMode === 'butterflies'
-                              ? 'Borboletas'
-                              : nextMode === 'mixed'
-                                ? 'Bichinhos'
-                                : 'Gatinhos';
-      const isFeminine =
-        nextMode === 'chickens' ||
-        nextMode === 'bees' ||
-        nextMode === 'giraffes' ||
-        nextMode === 'butterflies';
       const titlePrefix = isFeminine ? 'A Turma das ' : 'A Turma dos ';
       const isDefaultTitle =
         prev.videoTitleText.startsWith('A Turma dos ') ||
@@ -220,42 +251,25 @@ export default function App() {
     });
     setThumbConfig((prev) => {
       if (prev.headline.endsWith('FOFOS!') || prev.headline.endsWith('FOFAS!')) {
-        const nounUpper =
-          nextMode === 'dogs'
-            ? 'CACHORRINHOS'
-            : nextMode === 'chickens'
-              ? 'GALINHAS'
-              : nextMode === 'mice'
-                ? 'RATINHOS'
-                : nextMode === 'lions'
-                  ? 'LEÕES'
-                  : nextMode === 'hippos'
-                    ? 'HIPOPÓTAMOS'
-                    : nextMode === 'peacocks'
-                      ? 'PAVÕES'
-                      : nextMode === 'bees'
-                        ? 'ABELHAS'
-                        : nextMode === 'chameleons'
-                          ? 'CAMALEÕES'
-                          : nextMode === 'giraffes'
-                            ? 'GIRAFAS'
-                            : nextMode === 'manedWolves'
-                              ? 'LOBOS-GUARÁ'
-                              : nextMode === 'butterflies'
-                                ? 'BORBOLETAS'
-                                : nextMode === 'mixed'
-                                  ? 'BICHINHOS'
-                                  : 'GATINHOS';
-        const suffix =
-          nextMode === 'chickens' ||
-          nextMode === 'bees' ||
-          nextMode === 'giraffes' ||
-          nextMode === 'butterflies'
-            ? 'FOFAS!'
-            : 'FOFOS!';
+        const nounUpper = noun.toUpperCase();
+        const suffix = isFeminine ? 'FOFAS!' : 'FOFOS!';
         return { ...prev, headline: `${videoConfig.catCount} ${nounUpper} ${suffix}` };
       }
       return prev;
+    });
+  };
+
+  const handleRerollSpecialAndBaby = () => {
+    setVideoConfig((prev) => {
+      const count = Math.max(1, Math.min(prev.catCount, prev.cats.length));
+      const gIdx = Math.floor(Math.random() * count);
+      let bIdx = Math.floor(Math.random() * count);
+      if (count > 1 && bIdx === gIdx) bIdx = (gIdx + 1) % count;
+      const updatedVisible = assignSpecialAndBaby(prev.cats.slice(0, count), gIdx, bIdx);
+      return {
+        ...prev,
+        cats: [...updatedVisible, ...prev.cats.slice(count)],
+      };
     });
   };
 
@@ -473,6 +487,14 @@ export default function App() {
                   <div className="flex flex-wrap items-center gap-2">
                     <button
                       type="button"
+                      onClick={handleRerollSpecialAndBaby}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#fffbeb] text-[#b45309] border border-[#fde68a] text-xs font-bold hover:bg-[#fef3c7] transition cursor-pointer whitespace-nowrap"
+                    >
+                      <Sparkles className="w-3.5 h-3.5" />
+                      <span>Sortear Dourado & Bebê</span>
+                    </button>
+                    <button
+                      type="button"
                       onClick={handleRandomizeAnimations}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#fff4e5] text-[#b45309] text-xs font-bold hover:bg-[#ffecd1] transition cursor-pointer whitespace-nowrap"
                     >
@@ -498,6 +520,11 @@ export default function App() {
                     const speciesLabel =
                       SPECIES_OPTIONS.find((sp) => sp.id === (cat.species ?? 'cat'))?.label ??
                       'Gatinho';
+                    const roleTag = cat.isGolden
+                      ? ' · ★ Dourado'
+                      : cat.isBaby
+                        ? ' · Bebê'
+                        : '';
                     return (
                       <button
                         key={cat.id}
@@ -508,17 +535,21 @@ export default function App() {
                         className={`flex flex-col items-center gap-1 p-2 rounded-xl border transition cursor-pointer ${
                           isSelected
                             ? 'border-[#f0527f] bg-[#fff5f8]'
-                            : 'border-[#ece5df] bg-[#fbf9f7] hover:border-[#d6cbc3]'
+                            : cat.isGolden
+                              ? 'border-[#fbbf24] bg-[#fffbeb]'
+                              : cat.isBaby
+                                ? 'border-[#f9a8d4] bg-[#fdf2f8]'
+                                : 'border-[#ece5df] bg-[#fbf9f7] hover:border-[#d6cbc3]'
                         }`}
                       >
                         <CatMiniCanvas cat={cat} size={64} headAngle={idx % 2 === 0 ? 5 : -5} />
                         <span className="text-xs font-bold text-[#2f2530] truncate max-w-full">
-                          {cat.name}
+                          {cat.isGolden ? `★ ${cat.name}` : cat.isBaby ? `Bebê ${cat.name}` : cat.name}
                         </span>
                         <span className="text-[11px] text-[#736476] truncate max-w-full">
                           {videoConfig.animationFormat === 'randomMix'
-                            ? `${speciesLabel} · ${soloLabel}`
-                            : `${speciesLabel} · ${cat.colorLabel}`}
+                            ? `${speciesLabel}${roleTag || ` · ${soloLabel}`}`
+                            : `${speciesLabel}${roleTag || ` · ${cat.colorLabel}`}`}
                         </span>
                       </button>
                     );
@@ -541,8 +572,10 @@ export default function App() {
             <aside className="lg:col-span-5 bg-white border border-[#e5ded8] rounded-2xl p-6 flex flex-col gap-6">
               {/* 0. Animal Type Selector */}
               <div className="flex flex-col gap-2">
-                <span className="text-sm font-bold text-[#2f2530]">Animais da Turma</span>
-                <div className="flex flex-wrap gap-1.5">
+                <span className="text-sm font-bold text-[#2f2530]">
+                  Animais da Turma (Brasileiros primeiro)
+                </span>
+                <div className="flex flex-wrap gap-1.5 max-h-[168px] overflow-y-auto pr-1">
                   {ANIMAL_MODE_OPTIONS.map((opt) => {
                     const active = videoConfig.animalMode === opt.id;
                     return (
@@ -550,7 +583,7 @@ export default function App() {
                         key={opt.id}
                         type="button"
                         onClick={() => handleAnimalModeChange(opt.id)}
-                        className={`flex-1 min-w-[92px] py-2 px-2.5 rounded-xl text-xs font-bold border transition cursor-pointer whitespace-nowrap ${
+                        className={`flex-1 min-w-[104px] py-2 px-2.5 rounded-xl text-xs font-bold border transition cursor-pointer whitespace-nowrap ${
                           active
                             ? 'bg-[#f0527f] border-[#f0527f] text-white'
                             : 'bg-white border-[#dfd6cf] text-[#4a3e4d] hover:bg-[#faf6f3]'
@@ -608,7 +641,7 @@ export default function App() {
 
               <hr className="border-[#f0eae5]" />
 
-              {/* 2. 3D Intro Sequence + Animation Formats */}
+              {/* 2. 3D Intro Sequence + Jumping Entrance + Finale + Animation Formats */}
               <div className="flex flex-col gap-3">
                 <div className="rounded-xl border border-[#ece5df] bg-[#fbf9f7] p-3.5 flex flex-col gap-2.5">
                   <label className="inline-flex items-center gap-2 text-xs font-bold text-[#2f2530] cursor-pointer">
@@ -621,6 +654,28 @@ export default function App() {
                       className="w-4 h-4 accent-[#f0527f] rounded"
                     />
                     <span>Apresentação 3D um por um (todos giram 360° até completar a cena)</span>
+                  </label>
+                  <label className="inline-flex items-center gap-2 text-xs font-bold text-[#2f2530] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={videoConfig.jumpingEntrance}
+                      onChange={(e) =>
+                        setVideoConfig((prev) => ({ ...prev, jumpingEntrance: e.target.checked }))
+                      }
+                      className="w-4 h-4 accent-[#f0527f] rounded"
+                    />
+                    <span>Entrada pulando (contagem visual 1–12 + confete no 12º)</span>
+                  </label>
+                  <label className="inline-flex items-center gap-2 text-xs font-bold text-[#2f2530] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={videoConfig.finaleSequence}
+                      onChange={(e) =>
+                        setVideoConfig((prev) => ({ ...prev, finaleSequence: e.target.checked }))
+                      }
+                      className="w-4 h-4 accent-[#f0527f] rounded"
+                    />
+                    <span>Gran Finale (dança no beat + pirâmide + câmera 360° + tchauzinho)</span>
                   </label>
                   {videoConfig.enable3DIntro && (
                     <label className="flex items-center justify-between gap-3 text-xs font-semibold text-[#5e4f61]">
@@ -710,7 +765,7 @@ export default function App() {
                     Ver todos
                   </button>
                 </div>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 gap-2 max-h-[210px] overflow-y-auto pr-1">
                   {SCENARIOS.map((sc) => {
                     const active = videoConfig.scenario === sc.id;
                     return (
@@ -915,24 +970,40 @@ export default function App() {
                   description={sc.description}
                   selected={selected}
                   cats={
-                    sc.id === 'chickenCoop' && videoConfig.animalMode !== 'chickens'
-                      ? COOP_PREVIEW_CATS
-                      : sc.id === 'jungle' && videoConfig.animalMode !== 'lions'
-                        ? JUNGLE_PREVIEW_CATS
-                        : sc.id === 'hippoLagoon' && videoConfig.animalMode !== 'hippos'
-                          ? HIPPO_PREVIEW_CATS
-                          : sc.id === 'flowerGarden' &&
-                              videoConfig.animalMode !== 'bees' &&
-                              videoConfig.animalMode !== 'butterflies'
-                            ? BEE_PREVIEW_CATS
-                            : visibleCats.slice(
-                                0,
-                                sc.id === 'petShelter' ||
-                                  sc.id === 'chickenCoop' ||
-                                  sc.id === 'flowerGarden'
-                                  ? 6
-                                  : 3
-                              )
+                    sc.id === 'cerrado'
+                      ? CERRADO_PREVIEW_CATS
+                      : sc.id === 'pantanal'
+                        ? PANTANAL_PREVIEW_CATS
+                        : sc.id === 'amazonia'
+                          ? AMAZONIA_PREVIEW_CATS
+                          : sc.id === 'savana'
+                            ? SAVANA_PREVIEW_CATS
+                            : sc.id === 'poloNorte'
+                              ? POLO_NORTE_PREVIEW_CATS
+                              : sc.id === 'oceanBubbles'
+                                ? OCEAN_PREVIEW_CATS
+                                : sc.id === 'fazenda'
+                                  ? FAZENDA_PREVIEW_CATS
+                                  : sc.id === 'natal'
+                                    ? NATAL_PREVIEW_CATS
+                                    : sc.id === 'chickenCoop' && videoConfig.animalMode !== 'chickens'
+                                      ? COOP_PREVIEW_CATS
+                                      : sc.id === 'jungle' && videoConfig.animalMode !== 'lions'
+                                        ? JUNGLE_PREVIEW_CATS
+                                        : sc.id === 'hippoLagoon' && videoConfig.animalMode !== 'hippos'
+                                          ? HIPPO_PREVIEW_CATS
+                                          : sc.id === 'flowerGarden' &&
+                                              videoConfig.animalMode !== 'bees' &&
+                                              videoConfig.animalMode !== 'butterflies'
+                                            ? BEE_PREVIEW_CATS
+                                            : visibleCats.slice(
+                                                0,
+                                                sc.id === 'petShelter' ||
+                                                  sc.id === 'chickenCoop' ||
+                                                  sc.id === 'flowerGarden'
+                                                  ? 6
+                                                  : 3
+                                              )
                   }
                   onSelect={() => {
                     setVideoConfig((prev) => ({ ...prev, scenario: sc.id }));
@@ -1108,6 +1179,8 @@ function ScenarioPreviewCard({
         animationFormat: 'wobbleParade',
         animSpeed: 'gentle',
         enable3DIntro: false,
+        jumpingEntrance: false,
+        finaleSequence: false,
         introHeroIndex: 0,
         scenario,
         durationSec: 15,

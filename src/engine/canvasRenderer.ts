@@ -1,6 +1,7 @@
 import {
   AnimationFormatId,
   CatSoloAnimationId,
+  getMusicBeatSec,
   ScenarioId,
   ThumbnailConfig,
   VideoConfig,
@@ -20,6 +21,7 @@ import {
   traceTailPath,
 } from './animalPainter';
 import { isDogSpecies } from './catGenerator';
+import { drawHabitatScenario } from './habitatScenarios';
 import { threeCatEngine } from './threeCatRenderer';
 
 export interface CatMotion {
@@ -37,6 +39,8 @@ export interface CatMotion {
   sleepZzz?: boolean;
   rocketTrail?: boolean;
   highlighted?: boolean;
+  waveAmount?: number;
+  goldenSparkleT?: number;
 }
 
 export interface PokeImpulse {
@@ -87,42 +91,145 @@ function drawAccessory(
   accessory: WobbleCatConfig['accessory'],
   species: WobbleCatConfig['species'] = 'cat'
 ) {
-  if (accessory === 'none') return;
+  if (accessory === 'none' || accessory === 'wings') return;
   const isGiraffe = species === 'giraffe';
   const isManedWolf = species === 'manedWolf';
+  const headTopY = isGiraffe ? 28 : isManedWolf ? 48 : 98;
+  const neckY = isGiraffe ? 102 : isManedWolf ? 142 : 206;
 
   if (accessory === 'bow') {
+    // 27. Laço gigante!
     ctx.save();
-    ctx.translate(isGiraffe ? 158 : 166, isGiraffe ? 34 : isManedWolf ? 46 : 94);
-    ctx.rotate(0.28);
-    ctx.fillStyle = '#ff4d88';
+    ctx.translate(isGiraffe ? 156 : 164, isGiraffe ? 34 : isManedWolf ? 48 : 94);
+    ctx.rotate(0.24);
+    ctx.fillStyle = '#ff3d7f';
     ctx.strokeStyle = INK;
-    ctx.lineWidth = 2.5;
+    ctx.lineWidth = 2.8;
     ctx.beginPath();
     ctx.moveTo(0, 0);
-    ctx.lineTo(-16, -10);
-    ctx.quadraticCurveTo(-20, 0, -16, 10);
+    ctx.lineTo(-28, -18);
+    ctx.quadraticCurveTo(-36, 0, -28, 18);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
 
     ctx.beginPath();
     ctx.moveTo(0, 0);
-    ctx.lineTo(16, -10);
-    ctx.quadraticCurveTo(20, 0, 16, 10);
+    ctx.lineTo(28, -18);
+    ctx.quadraticCurveTo(36, 0, 28, 18);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.arc(0, 0, 5.5, 0, Math.PI * 2);
+    ctx.arc(0, 0, 8.5, 0, Math.PI * 2);
     ctx.fillStyle = '#ffd166';
     ctx.fill();
     ctx.stroke();
     ctx.restore();
+  } else if (accessory === 'bowtie') {
+    // 28. Gravata borboleta
+    ctx.save();
+    ctx.translate(120, neckY);
+    ctx.fillStyle = '#3b82f6';
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(-22, -12);
+    ctx.quadraticCurveTo(-26, 0, -22, 12);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(22, -12);
+    ctx.quadraticCurveTo(26, 0, 22, 12);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#fde047';
+    ctx.beginPath();
+    ctx.arc(0, 0, 6.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  } else if (accessory === 'scarf') {
+    // 30. Cachecol de inverno
+    ctx.save();
+    ctx.translate(120, neckY);
+    ctx.fillStyle = '#ef4444';
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 2.5;
+    // Hanging scarf tail
+    roundedRectPath(ctx, 12, 2, 18, 30, 6);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#fde047';
+    ctx.fillRect(13, 18, 16, 6);
+    // Neck wrap
+    ctx.fillStyle = '#ef4444';
+    roundedRectPath(ctx, -46, -10, 92, 20, 10);
+    ctx.fill();
+    ctx.stroke();
+    // Cozy knit stripes
+    ctx.fillStyle = '#fde047';
+    ctx.fillRect(-26, -8, 10, 16);
+    ctx.fillRect(14, -8, 10, 16);
+    ctx.restore();
+  } else if (accessory === 'santaHat') {
+    // 31. Gorro de Natal
+    ctx.save();
+    ctx.translate(120, headTopY + 4);
+    if (isGiraffe || isManedWolf) ctx.scale(0.84, 0.84);
+    ctx.fillStyle = '#dc2626';
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 2.8;
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-26, 4);
+    ctx.quadraticCurveTo(-8, -36, 18, -38);
+    ctx.quadraticCurveTo(32, -32, 34, -14);
+    ctx.lineTo(24, 4);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Fluffy white cuff
+    ctx.fillStyle = '#ffffff';
+    roundedRectPath(ctx, -30, -4, 60, 16, 8);
+    ctx.fill();
+    ctx.stroke();
+
+    // Pom-pom
+    ctx.beginPath();
+    ctx.arc(34, -14, 9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  } else if (accessory === 'beeAntennae') {
+    // 32. Anteninhas de abelha
+    ctx.save();
+    ctx.translate(120, headTopY + 6);
+    if (isGiraffe || isManedWolf) ctx.scale(0.84, 0.84);
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 3.2;
+    ctx.lineCap = 'round';
+    for (const dir of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(dir * 16, 2);
+      ctx.quadraticCurveTo(dir * 26, -24, dir * 32, -32);
+      ctx.stroke();
+      ctx.fillStyle = '#facc15';
+      ctx.beginPath();
+      ctx.arc(dir * 32, -34, 8.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+    ctx.restore();
   } else if (accessory === 'crown') {
     ctx.save();
-    ctx.translate(120, isGiraffe ? 28 : isManedWolf ? 48 : 98);
+    ctx.translate(120, headTopY);
     if (isGiraffe || isManedWolf) ctx.scale(0.84, 0.84);
     ctx.fillStyle = '#ffd43b';
     ctx.strokeStyle = INK;
@@ -200,15 +307,63 @@ function drawAccessory(
   }
 }
 
+function drawBehindWings(ctx: CanvasRenderingContext2D, flapDeg: number) {
+  const flap = Math.sin(degToRad(flapDeg)) * 0.22;
+  ctx.save();
+  for (const dir of [-1, 1]) {
+    ctx.save();
+    ctx.translate(120 + dir * 56, 174);
+    ctx.rotate(dir * (0.28 + flap));
+    ctx.fillStyle = '#e0f2fe';
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.ellipse(dir * 26, -6, 32, 18, dir * -0.25, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.ellipse(dir * 20, 12, 22, 12, dir * 0.15, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+function drawWavingPaw(
+  ctx: CanvasRenderingContext2D,
+  fillColor: string,
+  wavePhase: number,
+  isManedWolf: boolean
+) {
+  const waveAngle = -0.55 + Math.sin(wavePhase * 12) * 0.42;
+  ctx.save();
+  ctx.translate(178, isManedWolf ? 118 : 176);
+  ctx.rotate(waveAngle);
+  ctx.fillStyle = fillColor;
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 2.6;
+  roundedRectPath(ctx, -6, -34, 18, 36, 9);
+  ctx.fill();
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(3, -34, 11, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+}
+
 export function drawWobbleCat(
   ctx: CanvasRenderingContext2D,
   cfg: WobbleCatConfig,
   cx: number,
   baseY: number,
-  scale: number,
+  rawScale: number,
   motion: CatMotion,
   options?: { stickerOutline?: boolean; mysterySilhouette?: boolean }
 ) {
+  const scale = cfg.isBaby ? rawScale * 0.68 : rawScale;
   ctx.save();
   ctx.globalAlpha = clamp(motion.opacity, 0, 1);
 
@@ -218,11 +373,37 @@ export function drawWobbleCat(
   const liftFactor = clamp(1 - Math.abs(motion.yOffset) / 110, 0.3, 1);
   ctx.save();
   ctx.translate(0, -motion.yOffset * scale * 0.92);
-  ctx.fillStyle = 'rgba(45, 22, 18, 0.22)';
+  ctx.fillStyle = cfg.isGolden ? 'rgba(217, 119, 6, 0.28)' : 'rgba(45, 22, 18, 0.22)';
   ctx.beginPath();
   ctx.ellipse(0, 6 * scale, 62 * scale * liftFactor, 12 * scale * liftFactor, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
+
+  // Golden special aura & sparkles behind golden surprise character!
+  if (cfg.isGolden && !options?.mysterySilhouette) {
+    const gt = motion.goldenSparkleT ?? 0;
+    ctx.save();
+    const aura = ctx.createRadialGradient(0, -85 * scale, 18 * scale, 0, -85 * scale, 125 * scale);
+    aura.addColorStop(0, 'rgba(253, 224, 71, 0.52)');
+    aura.addColorStop(0.65, 'rgba(251, 191, 36, 0.18)');
+    aura.addColorStop(1, 'rgba(251, 191, 36, 0)');
+    ctx.fillStyle = aura;
+    ctx.beginPath();
+    ctx.arc(0, -85 * scale, 125 * scale, 0, Math.PI * 2);
+    ctx.fill();
+
+    for (let k = 0; k < 5; k++) {
+      const ang = gt * 2.2 + (k * Math.PI * 2) / 5;
+      const sx = Math.cos(ang) * 76 * scale;
+      const sy = -90 * scale + Math.sin(ang * 1.4) * 56 * scale;
+      const r = (5 + 3 * Math.sin(gt * 6 + k)) * scale;
+      ctx.fillStyle = '#fef08a';
+      ctx.beginPath();
+      ctx.arc(sx, sy, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
 
   // Rocket star trail underneath when zooming up
   if (motion.rocketTrail) {
@@ -250,6 +431,10 @@ export function drawWobbleCat(
 
   ctx.scale(scale * motion.scaleX, scale * motion.scaleY);
   ctx.translate(-120, -220);
+
+  if (cfg.accessory === 'wings' && !options?.mysterySilhouette) {
+    drawBehindWings(ctx, motion.tailAngleDeg);
+  }
 
   const species = cfg.species ?? 'cat';
   const isManedWolf = species === 'manedWolf';
@@ -431,6 +616,16 @@ export function drawWobbleCat(
   }
 
   ctx.restore();
+
+  if (motion.waveAmount && motion.waveAmount > 0.02 && !options?.mysterySilhouette) {
+    drawWavingPaw(
+      ctx,
+      cfg.isGolden ? '#fbbf24' : cfg.c1,
+      (motion.goldenSparkleT ?? 0) + motion.waveAmount,
+      isManedWolf
+    );
+  }
+
   ctx.restore();
 }
 
@@ -457,9 +652,13 @@ export function drawScenario(
   scenario: ScenarioId,
   w: number,
   h: number,
-  t: number
+  t: number,
+  panX = 0
 ) {
   const s = w / 1920;
+  if (drawHabitatScenario(ctx, scenario, w, h, t, panX)) {
+    return;
+  }
 
   if (scenario === 'craftTable') {
     const grad = ctx.createLinearGradient(0, 0, 0, h * 0.65);
@@ -1588,6 +1787,30 @@ function drawPetShelterPopUpCover(
 }
 
 function getPetSpeech(species?: WobbleCatConfig['species']): string {
+  if (species === 'capybara') return 'Tô zen!';
+  if (species === 'jaguar') return 'Roar!';
+  if (species === 'toucan') return 'Tuc-tuc!';
+  if (species === 'blueMacaw') return 'Arara!';
+  if (species === 'alligator') return 'Nhac!';
+  if (species === 'coati') return 'Pruu!';
+  if (species === 'anteater') return 'Fuuu!';
+  if (species === 'sloth') return 'Calmaa!';
+  if (species === 'goldenLionTamarin') return 'Uau!';
+  if (species === 'parrot') return 'Loro!';
+  if (species === 'pinkDolphin') return 'Splash!';
+  if (species === 'armadillo') return 'Tatu!';
+  if (species === 'elephant') return 'Pruuu!';
+  if (species === 'penguin') return 'Piu!';
+  if (species === 'polarBear') return 'Grrr!';
+  if (species === 'zebra') return 'Ihá!';
+  if (species === 'monkey') return 'U-á-á!';
+  if (species === 'bunny') return 'Pula!';
+  if (species === 'piggy') return 'Oinc!';
+  if (species === 'cow') return 'Muuu!';
+  if (species === 'sheep') return 'Mééé!';
+  if (species === 'fox') return 'Yip!';
+  if (species === 'owl') return 'Uhuu!';
+  if (species === 'turtle') return 'Oi!';
   if (species === 'butterfly') return 'Voa!';
   if (species === 'manedWolf') return 'Auuu!';
   if (species === 'giraffe') return 'Nham!';
@@ -3808,6 +4031,120 @@ function draw3DSpotlightRings(ctx: CanvasRenderingContext2D, cx: number, cy: num
   ctx.restore();
 }
 
+interface PyramidSpot {
+  cx: number;
+  baseY: number;
+  scale: number;
+  localX: number;
+  localZ: number;
+}
+
+function computePyramidLayout(count: number, w: number, h: number): PyramidSpot[] {
+  const s = w / 1920;
+  // Build cheerful tiered rows from bottom to apex!
+  let rows: number[];
+  if (count <= 3) rows = [count];
+  else if (count === 4) rows = [3, 1];
+  else if (count === 5) rows = [3, 2];
+  else if (count === 6) rows = [3, 2, 1];
+  else if (count === 7) rows = [4, 2, 1];
+  else if (count === 8) rows = [4, 3, 1];
+  else if (count === 9) rows = [4, 3, 2];
+  else if (count === 10) rows = [4, 3, 2, 1];
+  else if (count === 11) rows = [5, 3, 2, 1];
+  else rows = [5, 4, 2, 1]; // 12!
+
+  const spots: PyramidSpot[] = [];
+  const bottomY = h * 0.91;
+  const rowGap = rows.length >= 4 ? 105 * s : 128 * s;
+  const petScale = (count <= 4 ? 1.48 : count <= 8 ? 1.15 : 0.96) * s;
+  const spacing = (count <= 6 ? 255 : 225) * s;
+
+  rows.forEach((rowCount, rIdx) => {
+    const rowY = bottomY - rIdx * rowGap;
+    const rowZ = (rows.length - 1 - rIdx) * 32 - 30;
+    const totalW = (rowCount - 1) * spacing;
+    for (let c = 0; c < rowCount; c++) {
+      const localX = -totalW / 2 + c * spacing;
+      spots.push({
+        cx: w * 0.5 + localX,
+        baseY: rowY,
+        scale: petScale * (1 - rIdx * 0.04),
+        localX,
+        localZ: rowZ,
+      });
+    }
+  });
+  return spots;
+}
+
+function drawConfettiBurst(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  elapsed: number,
+  duration = 3.2
+) {
+  if (elapsed < 0 || elapsed > duration) return;
+  const s = w / 1920;
+  const p = clamp(elapsed / duration, 0, 1);
+  const fade = p > 0.72 ? 1 - (p - 0.72) / 0.28 : 1;
+  const colors = ['#f0527f', '#fbbf24', '#38bdf8', '#22c55e', '#a855f7', '#fb923c'];
+
+  ctx.save();
+  ctx.globalAlpha = fade;
+  for (let i = 0; i < 64; i++) {
+    const angle = (i / 64) * Math.PI * 2 + (i % 5) * 0.23;
+    const speed = (480 + (i % 7) * 145) * s;
+    const vx = Math.cos(angle) * speed;
+    const vy = Math.sin(angle) * speed - 420 * s;
+    const px = w * 0.5 + vx * elapsed * 0.85;
+    const py = h * 0.52 + vy * elapsed * 0.72 + 520 * s * elapsed * elapsed;
+    const rot = elapsed * (4 + (i % 5)) + i;
+    ctx.save();
+    ctx.translate(px, py);
+    ctx.rotate(rot);
+    ctx.fillStyle = colors[i % colors.length];
+    if (i % 3 === 0) {
+      ctx.beginPath();
+      ctx.arc(0, 0, 10 * s, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.fillRect(-13 * s, -6 * s, 26 * s, 12 * s);
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+function drawCountingHudBadge(
+  ctx: CanvasRenderingContext2D,
+  arrivedCount: number,
+  totalCount: number,
+  isGoldenTurn: boolean,
+  isBabyTurn: boolean,
+  w: number,
+  s: number
+) {
+  ctx.save();
+  const x = w - 210 * s;
+  const y = 92 * s;
+  ctx.fillStyle = isGoldenTurn ? '#fef08a' : 'rgba(255,255,255,0.94)';
+  ctx.strokeStyle = isGoldenTurn ? '#d97706' : '#f0527f';
+  ctx.lineWidth = 5 * s;
+  roundedRectPath(ctx, x - 155 * s, y - 44 * s, 310 * s, 88 * s, 44 * s);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = INK;
+  ctx.font = `700 ${Math.round(38 * s)}px "Fredoka", sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  const suffix = isGoldenTurn ? ' · Ouro!' : isBabyTurn ? ' · Bebê!' : '';
+  ctx.fillText(`${arrivedCount} / ${totalCount}${suffix}`, x, y + 2 * s);
+  ctx.restore();
+}
+
 export function renderVideoFrame(
   ctx: CanvasRenderingContext2D,
   config: VideoConfig,
@@ -3822,13 +4159,37 @@ export function renderVideoFrame(
   const speedMult =
     config.animSpeed === 'slow' ? 0.45 : config.animSpeed === 'gentle' ? 0.7 : 1.0;
   const animT = t * speedMult;
+  const beatSec = getMusicBeatSec(config.musicStyle ?? 'playful', config.animSpeed ?? 'gentle');
+  const beatIndex = Math.floor(t / beatSec);
+  const beatPhase = (t % beatSec) / beatSec;
+  const beatHit = Math.pow(1 - beatPhase, 2);
 
   const isShelter = config.scenario === 'petShelter';
   const isCoop = config.scenario === 'chickenCoop';
   const isFlowerGarden = config.scenario === 'flowerGarden';
   const shelterOpenP = isShelter ? easeInOutCubic(clamp((t - 0.14) / 0.72, 0, 1)) : 1;
 
-  // 1. Scenario
+  // Timeline: Entry (1-12) -> Beat Dance -> Finale (Synced Dance + Pyramid + Orbit Camera + Wave)
+  const useFinale = Boolean(config.finaleSequence) && config.durationSec >= 12;
+  const finaleDur = useFinale ? Math.min(11.5, Math.max(5.5, config.durationSec * 0.25)) : 0;
+  const finaleStart = config.durationSec - finaleDur;
+  const inFinale = useFinale && t >= finaleStart;
+  const finaleElapsed = inFinale ? t - finaleStart : 0;
+
+  const finaleDanceEnd = finaleDur * 0.38;
+  const inPyramidPhase = inFinale && finaleElapsed >= finaleDanceEnd;
+  const pyramidBlend = inPyramidPhase
+    ? easeInOutCubic(clamp((finaleElapsed - finaleDanceEnd) / 0.85, 0, 1))
+    : 0;
+  const orbitP = inPyramidPhase
+    ? clamp((finaleElapsed - finaleDanceEnd - 0.3) / Math.max(1.2, finaleDur - finaleDanceEnd - 1.6), 0, 1)
+    : 0;
+  const camYaw = orbitP > 0 && orbitP < 1 ? easeInOutCubic(orbitP) * Math.PI * 2 : 0;
+  const panX = Math.sin(camYaw) * 230 * s;
+  const inWaveClose = inFinale && finaleElapsed >= finaleDur * 0.66;
+  const waveAlpha = inWaveClose ? clamp((finaleElapsed - finaleDur * 0.66) / 0.35, 0, 1) : 0;
+
+  // 1. Scenario (passes panX for parallax camera orbit!)
   if (isShelter) {
     drawPetShelterBackdrop(ctx, w, h, animT, shelterOpenP);
     drawPetShelterCubbies(ctx, activeCats.length, w, h, shelterOpenP);
@@ -3839,7 +4200,7 @@ export function renderVideoFrame(
     drawFlowerGardenBackdrop(ctx, w, h, animT);
     drawFlowerGardenBlooms(ctx, activeCats.length, w, h, animT);
   } else {
-    drawScenario(ctx, config.scenario, w, h, animT);
+    drawScenario(ctx, config.scenario, w, h, animT, panX);
   }
 
   if (config.animationFormat === 'confettiParty') {
@@ -3852,6 +4213,7 @@ export function renderVideoFrame(
   }
 
   const placements = computeStageLayout(activeCats.length, w, h, config.scenario);
+  const pyramidSpots = computePyramidLayout(activeCats.length, w, h);
   const motions = computeCatMotions(
     activeCats,
     config.animationFormat,
@@ -3860,43 +4222,178 @@ export function renderVideoFrame(
     pokes
   );
 
-  // Order of 3D presentation: start at introHeroIndex, then proceed sequentially through all cats
+  // Order of 1..N presentation: start at introHeroIndex
   const startOffset = clamp(config.introHeroIndex ?? 0, 0, Math.max(0, activeCats.length - 1));
   const order: number[] = [];
   for (let offset = 0; offset < activeCats.length; offset++) {
     order.push((startOffset + offset) % activeCats.length);
   }
 
-  // Wait for the pop-up maquete cover to open (~0.92s) before starting 3D spins
+  const useJumpingEntry = Boolean(config.jumpingEntrance);
   const introStart = isShelter ? 0.92 : 0;
-  const availIntro = Math.max(2, config.durationSec - introStart);
+  const availIntro = Math.max(2, (useFinale ? finaleStart : config.durationSec) - introStart - 0.8);
+  const hasSequencedEntry = config.enable3DIntro || useJumpingEntry;
   const introSpan = config.enable3DIntro
     ? Math.max(
-        Math.min(availIntro * 0.72, activeCats.length * 12),
-        Math.min(availIntro * 0.8, activeCats.length * 2.0)
+        Math.min(availIntro * 0.72, activeCats.length * 10),
+        Math.min(availIntro * 0.85, activeCats.length * 1.8)
       )
-    : 0;
+    : useJumpingEntry
+      ? Math.min(availIntro * 0.82, Math.max(2.6, activeCats.length * 0.75))
+      : 0;
+
   const perCatDuration = activeCats.length > 0 ? introSpan / activeCats.length : 0;
   const introElapsed = t - introStart;
 
   let active3DIndex: number | null = null;
   let active3DLocalT = 0;
+  let currentStepIdx = -1;
 
-  if (config.enable3DIntro && introElapsed >= 0 && introElapsed < introSpan && perCatDuration > 0) {
-    const stepIdx = Math.min(activeCats.length - 1, Math.floor(introElapsed / perCatDuration));
-    active3DIndex = order[stepIdx];
-    active3DLocalT = introElapsed - stepIdx * perCatDuration;
+  if (hasSequencedEntry && introElapsed >= 0 && introElapsed < introSpan && perCatDuration > 0) {
+    currentStepIdx = Math.min(activeCats.length - 1, Math.floor(introElapsed / perCatDuration));
+    if (config.enable3DIntro) {
+      active3DIndex = order[currentStepIdx];
+      active3DLocalT = introElapsed - currentStepIdx * perCatDuration;
+    }
   }
 
-  // Build map of when each cat finishes its 3D turn and enters the lineup
+  // Arrival timestamps for each pet
   const landedAt = new Array<number>(activeCats.length).fill(introStart);
-  if (config.enable3DIntro) {
+  if (hasSequencedEntry) {
     order.forEach((catIdx, stepIdx) => {
-      landedAt[catIdx] = introStart + (stepIdx + 1) * perCatDuration;
+      landedAt[catIdx] = config.enable3DIntro
+        ? introStart + (stepIdx + 1) * perCatDuration
+        : introStart + stepIdx * perCatDuration;
     });
   }
 
-  // 2. Draw all cats that have already finished their 3D turnaround (or all cats if 3D intro is off)
+  const lastArrivalTime = introStart + introSpan;
+  const confettiSince12th = hasSequencedEntry ? t - lastArrivalTime : -1;
+
+  // Build render list so camera orbit can depth-sort!
+  const renderItems: Array<{
+    i: number;
+    cat: WobbleCatConfig;
+    cx: number;
+    baseY: number;
+    scale: number;
+    zOrder: number;
+    mo: CatMotion;
+    justArrivedCount?: number;
+  }> = [];
+
+  for (let i = 0; i < activeCats.length; i++) {
+    if (config.enable3DIntro) {
+      if (i === active3DIndex || t < landedAt[i]) continue;
+    } else if (useJumpingEntry) {
+      if (t < landedAt[i]) continue;
+    } else if (isShelter && shelterOpenP < 0.25) {
+      continue;
+    }
+
+    const cat = activeCats[i];
+    const basePl = placements[i];
+    const mo: CatMotion = { ...motions[i], goldenSparkleT: t };
+
+    let curCx = basePl.cx;
+    let curBaseY = basePl.baseY;
+    let curScale = basePl.scale;
+    let zOrder = basePl.baseY;
+
+    // Bouncy jump-in arc when entering without 3D spin (or snappy hop right when landing from 3D)
+    let justArrivedCount: number | undefined;
+    if (useJumpingEntry && !config.enable3DIntro) {
+      const dtJump = t - landedAt[i];
+      const jumpDur = Math.min(0.65, perCatDuration * 0.9);
+      if (dtJump >= 0 && dtJump < jumpDur) {
+        const p = dtJump / jumpDur;
+        const ease = 1 - Math.pow(1 - p, 2);
+        mo.xOffset += (1 - ease) * ((i % 2 === 0 ? -1 : 1) * 110);
+        mo.yOffset = -Math.sin(p * Math.PI) * 165;
+        mo.headAngleDeg = Math.sin(p * Math.PI * 2) * 16;
+        mo.tailAngleDeg = Math.cos(p * Math.PI * 2) * 28;
+        mo.highlighted = true;
+        justArrivedCount = order.indexOf(i) + 1;
+      } else if (dtJump >= jumpDur && dtJump < jumpDur + 0.25) {
+        const sp = (dtJump - jumpDur) / 0.25;
+        const sq = 1 - Math.sin(sp * Math.PI) * 0.18;
+        mo.scaleY *= sq;
+        mo.scaleX *= 1 + (1 - sq) * 0.7;
+      }
+    } else if (config.enable3DIntro) {
+      const sinceLand = t - landedAt[i];
+      if (sinceLand >= 0 && sinceLand < 0.42) {
+        const p = sinceLand / 0.42;
+        mo.yOffset -= Math.sin(p * Math.PI) * 55;
+        const sq = 1 - Math.sin(p * Math.PI) * 0.15;
+        mo.scaleY *= sq;
+        mo.scaleX *= 1 + (1 - sq) * 0.65;
+      }
+    }
+
+    // Beat-locked final dance + pyramid photo pose + 360 camera orbit + wave
+    if (inFinale) {
+      const dir = beatIndex % 2 === 0 ? 1 : -1;
+      if (!inPyramidPhase) {
+        // Synchronized beat-marked group dance!
+        mo.xOffset = dir * 24 * Math.sin(beatPhase * Math.PI);
+        mo.yOffset = -beatHit * 58;
+        mo.scaleY = 1 - (1 - beatHit) * 0.08;
+        mo.scaleX = 1 + (1 - beatHit) * 0.08;
+        mo.headAngleDeg = dir * 18 * beatHit;
+        mo.tailAngleDeg = -dir * 34 * Math.sin(beatPhase * Math.PI);
+        mo.highlighted = beatHit > 0.68;
+      } else {
+        const pyr = pyramidSpots[i] ?? {
+          cx: basePl.cx,
+          baseY: basePl.baseY,
+          scale: basePl.scale,
+          localX: 0,
+          localZ: 0,
+        };
+        const rx = pyr.localX * Math.cos(camYaw) - pyr.localZ * Math.sin(camYaw);
+        const rz = pyr.localX * Math.sin(camYaw) + pyr.localZ * Math.cos(camYaw);
+        const persp = 1 + rz / (980 * s);
+        const targetCx = w * 0.5 + rx;
+        const targetBaseY = pyr.baseY + rz * 0.09;
+        const targetScale = pyr.scale * clamp(persp, 0.78, 1.18);
+
+        curCx = lerp(basePl.cx, targetCx, pyramidBlend);
+        curBaseY = lerp(basePl.baseY, targetBaseY, pyramidBlend);
+        curScale = lerp(basePl.scale, targetScale, pyramidBlend);
+        zOrder = targetBaseY + rz * 0.5;
+
+        // Hop smoothly into pyramid formation, then smile & wave at camera!
+        const hopIntoPose = pyramidBlend < 1 ? Math.sin(pyramidBlend * Math.PI) * 65 : 0;
+        mo.xOffset = 0;
+        mo.yOffset = -hopIntoPose - beatHit * (inWaveClose ? 14 : 26);
+        mo.scaleX = (0.76 + 0.24 * Math.abs(Math.cos(camYaw))) * (1 + (1 - beatHit) * 0.04);
+        mo.scaleY = 1 - (1 - beatHit) * 0.04;
+        mo.headAngleDeg = dir * 9 * beatHit;
+        mo.tailAngleDeg = Math.sin(t * 6 + i) * 20;
+        mo.bodyRotationRad = 0;
+        mo.headDropY = 0;
+        mo.waveAmount = waveAlpha;
+        if (inWaveClose && i === 0) {
+          mo.speechText = 'Tchau!';
+        }
+      }
+    }
+
+    renderItems.push({
+      i,
+      cat,
+      cx: curCx,
+      baseY: curBaseY,
+      scale: curScale,
+      zOrder,
+      mo,
+      justArrivedCount,
+    });
+  }
+
+  renderItems.sort((a, b) => a.zOrder - b.zOrder);
+
   const pendingLabels: Array<{
     text: string;
     cx: number;
@@ -3906,29 +4403,8 @@ export function renderVideoFrame(
     highlighted: boolean;
   }> = [];
 
-  for (let i = 0; i < activeCats.length; i++) {
-    if (config.enable3DIntro) {
-      if (i === active3DIndex || t < landedAt[i]) {
-        continue;
-      }
-    } else if (isShelter && shelterOpenP < 0.25) {
-      continue;
-    }
-
-    const cat = activeCats[i];
-    const pl = placements[i];
-    const mo = { ...motions[i] };
-
-    // Subtle landing bounce right after the 3D cat lands in its spot
-    if (config.enable3DIntro) {
-      const sinceLand = t - landedAt[i];
-      if (sinceLand >= 0 && sinceLand < 0.35) {
-        const p = sinceLand / 0.35;
-        const sq = 1 - Math.sin(p * Math.PI) * 0.14;
-        mo.scaleY *= sq;
-        mo.scaleX *= 1 + (1 - sq) * 0.65;
-      }
-    }
+  for (const item of renderItems) {
+    const { i, cat, cx, baseY, scale, mo, justArrivedCount } = item;
 
     if (isShelter && shelterOpenP < 1) {
       const floorTopY = h * 0.675;
@@ -3936,40 +4412,60 @@ export function renderVideoFrame(
       ctx.translate(0, floorTopY);
       ctx.scale(1, 0.08 + 0.92 * shelterOpenP);
       ctx.translate(0, -floorTopY);
-      drawWobbleCat(ctx, cat, pl.cx, pl.baseY, pl.scale, mo);
+      drawWobbleCat(ctx, cat, cx, baseY, scale, mo);
       ctx.restore();
     } else {
-      drawWobbleCat(ctx, cat, pl.cx, pl.baseY, pl.scale, mo);
+      drawWobbleCat(ctx, cat, cx, baseY, scale, mo);
     }
 
+    // Popping visual number above jumping pet on arrival (1..12)
+    if (justArrivedCount !== undefined) {
+      drawBadgeLabel(
+        ctx,
+        String(justArrivedCount),
+        cx,
+        baseY - 235 * scale,
+        '#fbbf24',
+        INK,
+        s * 1.25,
+        true
+      );
+    }
+
+    // Always keep names clearly visible on screen!
     if (config.overlayMode !== 'none' && mo.opacity > 0.4 && shelterOpenP > 0.85) {
+      const effScale = cat.isBaby ? scale * 0.68 : scale;
       const labelY = isShelter || isCoop
-        ? pl.baseY + 18 * s
-        : pl.baseY + 28 * pl.scale * 0.55 + 16 * s;
+        ? baseY + 18 * s
+        : baseY + 28 * effScale * 0.55 + 16 * s;
+
+      const goldenBg = cat.isGolden ? '#fef08a' : '#ffffff';
+      const nameTag = cat.isGolden ? `★ ${cat.name}` : cat.isBaby ? `Bebê ${cat.name}` : cat.name;
+
       if (config.overlayMode === 'names') {
         pendingLabels.push({
-          text: cat.name,
-          cx: pl.cx,
+          text: nameTag,
+          cx,
           y: labelY,
-          bg: '#ffffff',
+          bg: goldenBg,
           fg: INK,
           highlighted: Boolean(mo.highlighted),
         });
       } else if (config.overlayMode === 'counting') {
         pendingLabels.push({
-          text: String(i + 1),
-          cx: pl.cx,
+          text: `${i + 1} · ${cat.name}`,
+          cx,
           y: labelY,
-          bg: mo.highlighted ? '#f0527f' : '#fbbf24',
+          bg: mo.highlighted ? '#f0527f' : cat.isGolden ? '#fef08a' : '#fbbf24',
           fg: mo.highlighted ? '#ffffff' : INK,
           highlighted: Boolean(mo.highlighted),
         });
       } else if (config.overlayMode === 'colors') {
         pendingLabels.push({
-          text: cat.colorLabel,
-          cx: pl.cx,
+          text: `${cat.name} · ${cat.colorLabel}`,
+          cx,
           y: labelY,
-          bg: cat.c1,
+          bg: cat.isGolden ? '#d97706' : cat.c1,
           fg: '#ffffff',
           highlighted: Boolean(mo.highlighted),
         });
@@ -3990,9 +4486,9 @@ export function renderVideoFrame(
       scale: 1.5 * s,
     };
 
-    const spinPhaseEnd = perCatDuration * 0.74;
+    const spinPhaseEnd = perCatDuration * 0.72;
     const spinP = clamp(active3DLocalT / Math.max(0.1, spinPhaseEnd), 0, 1);
-    const rotY = easeInOutCubic(spinP) * Math.PI * 2; // Full 360° turn!
+    const rotY = easeInOutCubic(spinP) * Math.PI * 2;
     const rotX = 0.14 + Math.sin(animT * 2.6) * 0.06;
     const headWobble = Math.sin(animT * 6.5) * 11;
     const tailWobble = Math.cos(animT * 7.2) * 17;
@@ -4008,15 +4504,16 @@ export function renderVideoFrame(
           )
         : 0;
 
+    const babyFactor = heroCat.isBaby ? 0.72 : 1.0;
     const startCx = w * 0.5;
     const startCy = h * 0.54;
-    const startBoxSize = 680 * s;
+    const startBoxSize = 680 * s * babyFactor;
 
-    const endCy = targetPl.baseY - 115 * targetPl.scale;
-    const endBoxSize = 270 * targetPl.scale;
+    const endCy = targetPl.baseY - 115 * targetPl.scale * babyFactor;
+    const endBoxSize = 270 * targetPl.scale * babyFactor;
 
     const curCx = lerp(startCx, targetPl.cx, moveP);
-    const curCy = lerp(startCy, endCy, moveP) - Math.sin(moveP * Math.PI) * 95 * s;
+    const curCy = lerp(startCy, endCy, moveP) - Math.sin(moveP * Math.PI) * 115 * s;
     const curSize = lerp(startBoxSize, endBoxSize, moveP);
 
     if (moveP < 0.75) {
@@ -4042,17 +4539,83 @@ export function renderVideoFrame(
       });
     }
 
-    // Floating 3D intro badge showing count/name/color
     if (moveP < 0.85) {
       ctx.save();
       ctx.globalAlpha = 1 - moveP;
-      const badgeText =
-        config.overlayMode === 'counting'
-          ? `#${active3DIndex + 1} · ${heroCat.name}`
-          : config.overlayMode === 'colors'
-            ? `${heroCat.name} · ${heroCat.colorLabel}`
+      const badgeText = heroCat.isGolden
+        ? `★ ${heroCat.name} Dourado!`
+        : heroCat.isBaby
+          ? `Bebê ${heroCat.name}!`
+          : config.overlayMode === 'counting'
+            ? `#${currentStepIdx + 1} · ${heroCat.name}`
             : `${heroCat.name} em 3D!`;
-      drawBadgeLabel(ctx, badgeText, w * 0.5, h * 0.88, '#ffffff', INK, s * 1.12, true);
+      drawBadgeLabel(
+        ctx,
+        badgeText,
+        w * 0.5,
+        h * 0.88,
+        heroCat.isGolden ? '#fef08a' : '#ffffff',
+        INK,
+        s * 1.12,
+        true
+      );
+      ctx.restore();
+    }
+  }
+
+  // Visual 1-12 Counting HUD during jumping/3D entrance
+  if (hasSequencedEntry && currentStepIdx >= 0 && introElapsed < introSpan) {
+    const arrivingCat = activeCats[order[currentStepIdx]];
+    drawCountingHudBadge(
+      ctx,
+      currentStepIdx + 1,
+      activeCats.length,
+      Boolean(arrivingCat?.isGolden),
+      Boolean(arrivingCat?.isBaby),
+      w,
+      s
+    );
+  }
+
+  // Confetti burst on the arrival of the 12th (last) animal!
+  if (useJumpingEntry && confettiSince12th >= 0 && confettiSince12th <= 3.2) {
+    drawConfettiBurst(ctx, w, h, confettiSince12th, 3.2);
+    if (confettiSince12th < 2.2) {
+      const pop = confettiSince12th < 0.25 ? 0.7 + 0.3 * (confettiSince12th / 0.25) : 1;
+      ctx.save();
+      ctx.translate(w * 0.5, 130 * s);
+      ctx.scale(pop, pop);
+      drawBadgeLabel(
+        ctx,
+        `${activeCats.length} / ${activeCats.length} · Turma Completa!`,
+        0,
+        0,
+        '#fde047',
+        INK,
+        s * 1.35,
+        true
+      );
+      ctx.restore();
+    }
+  }
+
+  // Finale confetti + cheerful closing photo banner when everyone waves
+  if (inWaveClose) {
+    drawPartyParticles(ctx, w, h, animT);
+    const waveBannerAlpha = clamp((finaleElapsed - finaleDur * 0.72) / 0.35, 0, 1);
+    if (waveBannerAlpha > 0.05) {
+      ctx.save();
+      ctx.globalAlpha = waveBannerAlpha;
+      drawBadgeLabel(
+        ctx,
+        'Foto da Turma · Tchauzinho!',
+        w * 0.5,
+        98 * s,
+        '#ffffff',
+        '#f0527f',
+        s * 1.25,
+        true
+      );
       ctx.restore();
     }
   }
@@ -4062,7 +4625,7 @@ export function renderVideoFrame(
     drawPetShelterPopUpCover(ctx, w, h, shelterOpenP);
   }
 
-  // 4. Optional Opening Title Card (first 2.6 seconds)
+  // 4. Optional Opening Title Card (first 2.8 seconds)
   if (config.showTitleCard && t < 2.8 && config.videoTitleText.trim()) {
     const fade = t < 2.2 ? Math.min(1, t / 0.35) : Math.max(0, 1 - (t - 2.2) / 0.6);
     ctx.save();
